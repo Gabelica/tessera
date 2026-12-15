@@ -13,6 +13,7 @@ The cards and the badge, one file each: config, style parts, editor form, render
 - `src/cards/button-card.ts`: The button card `tessera-button-card`: one entity as a compact, large or icon button, with progress or slider.
 - `src/cards/chips-card.ts`: The chips card `tessera-chips-card`: a wrapping row of chips with an alignment.
 - `src/cards/heading-card.ts`: The heading card `tessera-heading-card`: section header with buttons, or a separator line.
+- `src/cards/sensor-card.ts`: The sensor card `tessera-sensor-card`: a room tile with a big value, secondary values and optional extras.
 
 ## shared → `docs/context-map/shared.md`
 
@@ -20,6 +21,7 @@ Code every card uses: base element, styles, colours, templates, actions, chips, 
 
 - `src/shared/actions.ts`: Actions: tap, hold and double tap recognition, and running HA actions with snackbar messages.
 - `src/shared/base.ts`: The base element `TesseraElement` every card and badge extends.
+- `src/shared/chart.ts`: Chart drawing shared by the sensor card's sparkline and the graph card: bucketing and SVG line paths.
 - `src/shared/chip-editor.ts`: Editor schema for chips, as a list (chips card, heading buttons) or one flat form (badge).
 - `src/shared/chip.ts`: The chip element `tessera-chip` shared by the chips card, the badge and the heading card's buttons.
 - `src/shared/colors.ts`: Colours: HA colour names, the HA state colour chain, active states per domain, opacity.
@@ -27,6 +29,7 @@ Code every card uses: base element, styles, colours, templates, actions, chips, 
 - `src/shared/editor.ts`: Builders for the visual editor (`getConfigForm()` schemas) shared by every card.
 - `src/shared/entity.ts`: Entity helpers: names, formatted states and attributes, relative times, `state_content`.
 - `src/shared/gestures.ts`: The `gestures()` Lit directive that attaches a GestureHandler to an element in a template.
+- `src/shared/history.ts`: Recorder data for cards: an entity's numeric history and today's minimum and maximum from long-term statistics.
 - `src/shared/progress.ts`: Progress values for buttons and tiles: one source (brightness, timer, state, attribute, template) as 0 to 100.
 - `src/shared/register.ts`: Registering elements with the browser and with HA's card and badge pickers.
 - `src/shared/slider.ts`: Slider values per domain: what a button in slider mode shows (0 to 100) and which action sets it.
@@ -63,6 +66,7 @@ Vitest unit and render tests, with a fake `hass` and stand-ins for HA elements.
 - `test/helpers/render.ts`: Mounting cards in tests and waiting for nested renders.
 - `test/helpers/stubs.ts`: Plain stand-ins for HA's own elements, which do not exist outside HA.
 - `test/progress.test.ts`: Tests for progress, slider values.
+- `test/sensor.test.ts`: Tests for sensor card, chart and history helpers.
 - `test/strings.test.ts`: Tests for strings.
 - `test/style.test.ts`: Tests for style values, host style variables, part resolution order.
 - `test/templates.test.ts`: Tests for templates.

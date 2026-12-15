@@ -12,6 +12,8 @@ override what it needs.
 
 | Card | Type | What it does |
 |---|---|---|
+| Button | `custom:tessera-button-card` | One entity as a compact, large or icon-only button, with an optional progress bar (brightness, timer, value) or a slider, and sub-buttons |
+| Sensor | `custom:tessera-sensor-card` | A sensor tile: big value, secondary values, and an optional trend arrow, sparkline, today's minimum and maximum and colour by value |
 | Chips | `custom:tessera-chips-card` | A row of chips: entity states, texts (templates allowed) and icon buttons with a count dot |
 | Heading | `custom:tessera-heading-card` | A section header with icon, title, subtitle, meta text and chip buttons, or a separator line |
 | Badge | `custom:tessera-badge` | One chip in the view's badge row |

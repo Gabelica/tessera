@@ -32,18 +32,30 @@ export function entity(entity_id: string, state: string, attributes: Record<stri
 }
 
 /** A minimal `hass` with the given entities. */
-export function fakeHass(entities: HassEntity[] = [], connection = new FakeConnection()): HomeAssistant & { calls: any[] } {
+export function fakeHass(
+  entities: HassEntity[] = [],
+  connection = new FakeConnection(),
+): HomeAssistant & { calls: any[]; ws: Record<string, unknown>[]; wsReply: (message: Record<string, unknown>) => unknown } {
   const calls: any[] = [];
-  return {
+  const ws: Record<string, unknown>[] = [];
+  const hass = {
     states: Object.fromEntries(entities.map((e) => [e.entity_id, e])),
     connection,
     language: "en",
     locale: { language: "en" },
     user: { id: "u1", name: "Test", is_admin: false },
     calls,
-    async callService(domain, service, data, target) {
+    async callService(domain: string, service: string, data?: Record<string, unknown>, target?: Record<string, unknown>) {
       calls.push({ domain, service, data, target });
     },
-    formatEntityState: (e, s) => s ?? e.state,
+    ws,
+    /** What `callWS` answers; tests replace it. */
+    wsReply: (_message: Record<string, unknown>): unknown => ({}),
+    async callWS<T>(message: Record<string, unknown>): Promise<T> {
+      ws.push(message);
+      return hass.wsReply(message) as T;
+    },
+    formatEntityState: (e: HassEntity, s?: string) => s ?? e.state,
   };
+  return hass;
 }

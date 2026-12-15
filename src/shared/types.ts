@@ -23,6 +23,8 @@ export interface HomeAssistant {
   locale: { language: string; number_format?: string; time_format?: string };
   user?: { id: string; name: string; is_admin: boolean };
   themes?: { darkMode?: boolean };
+  /** Sends one websocket command and resolves with its result (history, statistics). */
+  callWS<T>(message: Record<string, unknown>): Promise<T>;
   callService(domain: string, service: string, data?: Record<string, unknown>, target?: Record<string, unknown>): Promise<unknown>;
   formatEntityState?(entity: HassEntity, state?: string): string;
   formatEntityAttributeValue?(entity: HassEntity, attribute: string, value?: unknown): string;

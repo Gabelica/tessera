@@ -3,6 +3,7 @@ import { TesseraBadge } from "./cards/badge";
 import { TesseraButtonCard } from "./cards/button-card";
 import { TesseraChipsCard } from "./cards/chips-card";
 import { TesseraHeadingCard } from "./cards/heading-card";
+import { TesseraSensorCard } from "./cards/sensor-card";
 import { TesseraChip } from "./shared/chip";
 import { registerBadge, registerCard, registerElement } from "./shared/register";
 import { VERSION } from "./version";
@@ -19,6 +20,10 @@ registerCard("tessera-chips-card", TesseraChipsCard, {
 registerCard("tessera-heading-card", TesseraHeadingCard, {
   name: "Tessera heading",
   description: "A section header with icon, title, meta text and buttons, or a separator line.",
+});
+registerCard("tessera-sensor-card", TesseraSensorCard, {
+  name: "Tessera sensor",
+  description: "A sensor tile: big value, secondary values, and an optional trend arrow, sparkline and today's minimum and maximum.",
 });
 registerBadge("tessera-badge", TesseraBadge, {
   name: "Tessera badge",

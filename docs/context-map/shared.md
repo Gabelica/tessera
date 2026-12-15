@@ -30,6 +30,11 @@ Code every card uses: base element, styles, colours, templates, actions, chips, 
     - `iconHasOwnActions`: Whether the icon has actions of its own (then it handles its own gestures).
     - `act`: Runs a card or icon action.
     - `hasDoubleTap`: Whether a set has a double tap action (the gesture handler waits for a second tap only then).
+- **`src/shared/chart.ts`**: Chart drawing shared by the sensor card's sparkline and the graph card: bucketing and SVG line paths.
+  - `bucket`: Averages points into `count` equal time buckets between `start` and `end`.
+  - `linePath`: The SVG path of a line through evenly spaced values, smoothed with curves through the midpoints.
+  - `areaPath`: A line path closed down to the bottom edge, for a filled area under the line.
+  - `thresholdColor`: A colour from `color_thresholds` (each colour applies from its value upward); below the lowest, the lowest colour.
 - **`src/shared/chip-editor.ts`**: Editor schema for chips, as a list (chips card, heading buttons) or one flat form (badge).
   - `chipFields`: The fields of one chip, as `object` selector fields (for chip lists) or as form entries (for the badge).
   - `chipListSchema`: An editable list of chips, for `chips:` and the heading card's `buttons:`.
@@ -81,6 +86,14 @@ Code every card uses: base element, styles, colours, templates, actions, chips, 
 - **`src/shared/gestures.ts`**: The `gestures()` Lit directive that attaches a GestureHandler to an element in a template.
   - interface `GestureOptions`: What the `gestures()` directive needs: what to run, and whether to wait for a double tap.
   - `gestures`: Gives an element in a card's template tap, hold and double tap handling: `<div ${gestures({...})}>`.
+- **`src/shared/history.ts`**: Recorder data for cards: an entity's numeric history and today's minimum and maximum from long-term statistics.
+  - interface `Point`: One numeric value at a time (ms since epoch).
+  - interface `MinMax`: The lowest and highest value in a period.
+  - `fetchHistory`: The numeric states of an entity over the last `hours`, oldest first.
+  - `startOfToday`: Midnight today in the browser's time zone.
+  - `fetchTodayMinMax`: Today's minimum and maximum from HA's 5-minute statistics, or undefined when the entity has none (no `state_class`).
+  - `valueAt`: The value at a time: the last point at or before it, else the oldest point.
+  - `trendDirection`: Trend direction from the value `hours` ago to now; changes smaller than `threshold` count as flat.
 - **`src/shared/progress.ts`**: Progress values for buttons and tiles: one source (brightness, timer, state, attribute, template) as 0 to 100.
   - type `ProgressSource`: Where a button's progress value comes from.
   - interface `ProgressConfig`: The `progress:` option of buttons and tiles.

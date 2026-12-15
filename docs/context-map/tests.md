@@ -33,6 +33,9 @@ Vitest unit and render tests, with a fake `hass` and stand-ins for HA elements.
 - **`test/progress.test.ts`**: Tests for progress, slider values.
   - `describe("progress")`: shows a light's brightness only while it is on; empties a running timer as time runs out and ticks; reads a paused timer's remaining time and hides an idle one; scales a numeric state or attribute between min and max; waits for a template to render before showing anything; parses and formats durations
   - `describe("slider values")`: maps each domain to 0 to 100 and back to the right action; scales number entities to their range and step
+- **`test/sensor.test.ts`**: Tests for sensor card, chart and history helpers.
+  - `describe("sensor card")`: shows the room tile: icon, name, value and secondary values; formats with decimals and unit, and shows a dash when unavailable; redraws when HA swaps in its loaded formatters; opens more-info on tap by default; colours the value from color_thresholds; loads history for the trend and sparkline, and statistics for min and max; is one grid row unless the sparkline sits under the value; offers every option in the visual editor
+  - `describe("chart and history helpers")`: averages points into buckets and carries values over empty ones; draws a line inside the box; finds the value at a time and the trend; picks the threshold colour from its value upward
 - **`test/strings.test.ts`**: Tests for strings.
   - `describe("strings")`: fills placeholders and leaves unknown ones visible; prefers the card's override over the default
 - **`test/style.test.ts`**: Tests for style values, host style variables, part resolution order.

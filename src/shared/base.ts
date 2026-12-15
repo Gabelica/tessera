@@ -44,6 +44,9 @@ export abstract class TesseraElement<C extends BaseCardConfig = BaseCardConfig> 
       const old = changed.get("hass") as HomeAssistant | undefined;
       if (!old || !this.hass) return true;
       if (old.locale !== this.hass.locale || old.themes !== this.hass.themes) return true;
+      // HA replaces its formatters once translations and the entity registry have loaded; text made with the
+      // early ones lacks units and translations.
+      if (old.formatEntityState !== this.hass.formatEntityState || old.formatEntityAttributeValue !== this.hass.formatEntityAttributeValue) return true;
       return this.watchedEntities().some((id) => old.states[id] !== this.hass!.states[id]);
     }
     return true;

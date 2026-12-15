@@ -24,6 +24,19 @@ The cards and the badge, one file each: config, style parts, editor form, render
   - interface `HeadingCardConfig`: Config of `tessera-heading-card`.
   - `HEADING_PARTS`: Style parts of the heading card.
   - class `TesseraHeadingCard`: A section header: icon, title, subtitle and a meta text on the left, chip buttons on the right, and an optional line (a separator) before or after the title.
+- **`src/cards/sensor-card.ts`**: The sensor card `tessera-sensor-card`: a room tile with a big value, secondary values and optional extras.
+  - interface `TrendConfig`: `trend:` options: an arrow from the change over `period` hours.
+  - interface `SparklineConfig`: `sparkline:` options: a small line of the last `hours`.
+  - interface `MinMaxConfig`: `min_max:` options: today's minimum and maximum.
+  - interface `ColorThreshold`: One `color_thresholds` entry: the colour applies from `value` upward.
+  - interface `SensorCardConfig`: Config of `tessera-sensor-card`.
+  - `SENSOR_PARTS`: Style parts of the sensor card.
+  - class `TesseraSensorCard`: One sensor as a tile: icon, name, the main value with unit, smaller secondary values (for example humidity next to temperature), and optional extras: a trend arrow, a sparkline, today's minimum and maximum, and a value colour from `color_thresholds`.
+    - `historyHours`: Hours of history the extras need: the longer of the sparkline and the trend period; 0 for none.
+    - `load`: Fetches history and statistics for the extras, once per config and again every ten minutes.
+    - `valueText`: The main value with unit: `decimals` and `unit` when set, else HA's own formatting.
+    - `formatNumber`: A number as the main value would show it (for min and max).
+    - `renderSparkline`: The sparkline SVG from the history plus the current value.
 
 ## Elements
 
@@ -33,6 +46,7 @@ The cards and the badge, one file each: config, style parts, editor form, render
 | `tessera-button-card` | card | `TesseraButtonCard` | Tessera button |
 | `tessera-chips-card` | card | `TesseraChipsCard` | Tessera chips |
 | `tessera-heading-card` | card | `TesseraHeadingCard` | Tessera heading |
+| `tessera-sensor-card` | card | `TesseraSensorCard` | Tessera sensor |
 | `tessera-badge` | badge | `TesseraBadge` | Tessera badge |
 
 ## Style parts
@@ -86,6 +100,19 @@ Names accepted under `style:`; each property is also a theme variable `--tessera
 | `icon` | `.icon` | color, icon_size |
 | `text` | `.text` | font_size, font_weight |
 | `count` | `.count` | background_color, color, font_size |
+
+### `SENSOR_PARTS` (`src/cards/sensor-card.ts`)
+
+| Part | Selector | Properties |
+|---|---|---|
+| `card` | `ha-card` | background_color, blur, border_radius, border_width, border_color, box_shadow |
+| `icon` | `.icon` | color, icon_size |
+| `name` | `.name` | color, font_size, font_weight |
+| `value` | `.value` | color, font_size, font_weight |
+| `secondary` | `.secondary` | color, font_size, font_weight |
+| `trend` | `.trend` | color, icon_size |
+| `min_max` | `.min-max` | color, font_size |
+| `sparkline` | `.sparkline` | color |
 
 ### `CHIP_PARTS` (`src/shared/chip.ts`)
 

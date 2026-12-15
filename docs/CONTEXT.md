@@ -113,6 +113,9 @@ code by `npm run map`. Installing and releasing is in `README.md`.
 - **Nested elements and `styles`**: CSS in a card's `styles` reaches only that card's shadow root. Chips are their
   own elements: style them through the `chip*` parts under `style:` (inherited as variables) or each chip's own
   `styles`.
+- **HA's late formatters**: HA first passes `hass` with formatters that know no units or translations, then
+  replaces `formatEntityState` once the entity registry and translations load. `TesseraElement.shouldUpdate`
+  re-renders when those functions change; a card that caches formatted text must do the same.
 - **rgb variables**: HA derives `--rgb-<name>` only for theme values written as hex. Values written as `rgba()`
   need their `rgb-` triplet set by hand, as a bare `"r, g, b"`.
 
