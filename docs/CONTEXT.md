@@ -72,7 +72,7 @@ releasing is in `README.md`.
 
 ## Git
 
-- Remote `git@github.com:Gabelica/tessera.git` (not created yet), default branch `main`.
+- Remote `git@github.com:Gabelica/tessera.git`, default branch `main`. The initial commit was pushed to `main` directly with the user's approval (2026-12-15); everything after it goes through branches.
 - Never push to `main`. Work on a branch (`<area>/<change>`), open a pull request assigned to `Gabelica`, and the
   maintainer merges it on GitHub.
 - Open work goes in GitHub issues.
