@@ -522,6 +522,7 @@ export class TesseraButtonCard extends TesseraElement<ButtonCardConfig> {
     }
   }
 
+  /** The icon layout's badge text: the state, a count (hidden at 0) or a template result. */
   private badgeText(entity: HassEntity | undefined): string {
     const badge = this.config!.badge;
     if (!badge) return "";
@@ -568,8 +569,10 @@ export class TesseraButtonCard extends TesseraElement<ButtonCardConfig> {
     if (d.dragging && this.pending !== undefined) this.send(this.pending, false);
   };
 
-  /** Sends the slider value to HA; while live updating, at most every 200 ms. */
+  /** When the last live slider update was sent. */
   private liveAt = 0;
+
+  /** Sends the slider value to HA; while live updating, at most every 200 ms. */
   private send(percent: number, live: boolean): void {
     const entity = this.stateObj();
     if (!entity || !this.hass) return;

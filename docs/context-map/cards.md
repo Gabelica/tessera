@@ -13,6 +13,8 @@ The cards and the badge, one file each: config, style parts, editor form, render
   - class `TesseraButtonCard`: One entity as a button: tap to toggle or run, hold for more-info, with an optional progress bar or slider.
     - `syncTick`: Starts or stops the one-second redraw that a running timer needs.
     - `stateText`: The text of the state line: `state_content` when set, else the domain default.
+    - `badgeText`: The icon layout's badge text: the state, a count (hidden at 0) or a template result.
+    - `send`: Sends the slider value to HA; while live updating, at most every 200 ms.
 - **`src/cards/chips-card.ts`**: The chips card `tessera-chips-card`: a wrapping row of chips with an alignment.
   - interface `ChipsCardConfig`: Config of `tessera-chips-card`.
   - `CHIPS_CARD_PARTS`: Parts of the chips card itself; the chip parts apply to every chip in it.
