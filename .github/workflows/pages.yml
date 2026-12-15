@@ -1,0 +1,48 @@
+name: Demo page
+
+# Publishes the demo page (dev/, built by `npm run demo`) to GitHub Pages after every release, or by hand.
+# Needs Pages set to "GitHub Actions" in the repository settings.
+on:
+  workflow_run:
+    workflows: [Release]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build the demo with the latest release version
+        run: |
+          TESSERA_VERSION="$(git describe --tags --abbrev=0 2>/dev/null || echo dev)" npm run demo
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dev/site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

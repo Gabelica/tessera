@@ -3,3 +3,10 @@ node_modules/
 .env
 *.env
 !*.env.example
+
+# Local agent workflow rules (not part of the project)
+CLAUDE.local.md
+.claude/settings.local.json
+dist/
+dev/site/
+dev/*.generated.ts

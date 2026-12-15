@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tessera: Home Assistant cards demo</title>
+    <meta name="description" content="Every Tessera card on a simulated Home Assistant, with the Tessera theme in light and dark mode." />
+    <link rel="stylesheet" href="ha-defaults.css" />
+    <style>
+      html {
+        color-scheme: light;
+      }
+      html.dark {
+        color-scheme: dark;
+      }
+      body {
+        margin: 0;
+        background: var(--lovelace-background, var(--primary-background-color));
+        font-family: var(--ha-font-family-body, Roboto, system-ui, sans-serif);
+      }
+    </style>
+    <script type="module" src="demo.js"></script>
+  </head>
+  <body>
+    <tessera-demo></tessera-demo>
+    <noscript>The demo needs JavaScript.</noscript>
+  </body>
+</html>

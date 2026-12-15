@@ -1,0 +1,157 @@
+# Tessera theme for Home Assistant.
+# Copy this file to /config/themes/ (the folder configuration.yaml loads themes from with `frontend: themes:`),
+# then reload themes and pick "Tessera" in your profile.
+#
+# Built on Home Assistant's own variables, so Home Assistant's cards and most HACS cards follow it too.
+# Only two variables are Tessera's own: tessera-tint-strength and tessera-glow.
+# No background image: set backgrounds per view.
+
+Tessera:
+  # Shape and glass, same in both modes
+  ha-card-border-radius: 22px
+  ha-card-border-width: 1px
+  ha-card-box-shadow: none
+  ha-card-backdrop-filter: blur(18px)
+  ha-section-border-radius: 22px
+  ha-dialog-border-radius: 24px
+  ha-dialog-surface-backdrop-filter: blur(24px)
+  ha-dialog-scrim-backdrop-filter: blur(4px)
+  ha-bottom-sheet-border-radius: 24px
+  ha-bottom-sheet-surface-backdrop-filter: blur(24px)
+  ha-bottom-sheet-scrim-backdrop-filter: blur(4px)
+  ha-heading-card-title-font-size: 18px
+  ha-heading-card-title-font-weight: "700"
+  ha-view-sections-column-max-width: 640px
+
+  # Tessera's own
+  tessera-tint-strength: 17%
+
+  # Bubble Card: points at the variables above, so it follows both modes
+  bubble-main-background-color: var(--ha-card-background)
+  bubble-secondary-background-color: var(--ha-color-fill-neutral-quiet-resting)
+  bubble-icon-background-color: var(--ha-color-fill-neutral-normal-resting)
+  bubble-accent-color: var(--primary-color)
+  bubble-button-accent-color: var(--state-light-active-color)
+  bubble-border-radius: var(--ha-card-border-radius)
+  bubble-border: 1px solid var(--ha-card-border-color)
+  bubble-backdrop-filter: var(--ha-card-backdrop-filter)
+  bubble-pop-up-main-background-color: var(--ha-dialog-surface-background)
+  bubble-line-background-color: var(--divider-color)
+
+  # mini-media-player and mini-graph-card
+  mini-media-player-base-color: var(--primary-text-color)
+  mini-media-player-icon-color: var(--primary-text-color)
+  mini-media-player-accent-color: var(--primary-color)
+
+  # Weather forecast card
+  weather-forecast-card-chart-temp-high-line-color: var(--state-climate-heat-color)
+  weather-forecast-card-chart-temp-high-label-color: var(--state-climate-heat-color)
+  weather-forecast-card-chart-temp-low-line-color: var(--state-climate-cool-color)
+  weather-forecast-card-chart-temp-low-label-color: var(--state-climate-cool-color)
+  weather-forecast-card-precipitation-bar-color: var(--state-climate-cool-color)
+  weather-forecast-card-chart-precipitation-label-color: var(--state-climate-cool-color)
+  weather-forecast-card-chart-grid-color: var(--divider-color)
+  weather-forecast-card-chart-label-color: var(--secondary-text-color)
+
+  modes:
+    dark:
+      # Base
+      primary-color: "#a874ff"
+      accent-color: "#a874ff"
+      primary-text-color: "#f4effc"
+      secondary-text-color: "#b9aed0"
+      disabled-text-color: "#8a7fa3"
+      text-primary-color: "#1a0f2e"
+      primary-background-color: "#150d24"
+      secondary-background-color: "#1e1432"
+      card-background-color: "#1e1432"
+      rgb-card-background-color: "30, 20, 50"
+      divider-color: "rgba(255, 255, 255, 0.09)"
+      sidebar-background-color: var(--primary-background-color)
+      app-header-background-color: "rgba(147, 51, 234, 0.35)"
+      code-editor-background-color: "#120a1f"
+      markdown-code-background-color: "#2a1a45"
+
+      # Surfaces
+      ha-card-background: "rgba(255, 255, 255, 0.055)"
+      ha-card-border-color: "rgba(255, 255, 255, 0.09)"
+      ha-section-background-color: "rgba(255, 255, 255, 0.03)"
+      ha-dialog-surface-background: "rgba(30, 20, 50, 0.94)"
+      ha-bottom-sheet-surface-background: "rgba(30, 20, 50, 0.94)"
+      ha-color-fill-neutral-quiet-resting: "rgba(255, 255, 255, 0.04)"
+      ha-color-fill-neutral-quiet-hover: "rgba(255, 255, 255, 0.07)"
+      ha-color-fill-neutral-quiet-active: "rgba(255, 255, 255, 0.1)"
+      ha-color-fill-neutral-normal-resting: "rgba(255, 255, 255, 0.1)"
+      ha-color-fill-neutral-normal-hover: "rgba(255, 255, 255, 0.14)"
+      ha-color-fill-neutral-normal-active: "rgba(255, 255, 255, 0.18)"
+      ha-color-border-neutral-quiet: "rgba(255, 255, 255, 0.09)"
+      ha-color-fill-primary-quiet-resting: "rgba(168, 116, 255, 0.18)"
+      ha-color-fill-primary-loud-resting: var(--primary-color)
+      ha-color-on-primary-loud: "#1a0f2e"
+
+      # States
+      state-light-active-color: "#ffc070"
+      state-climate-heat-color: "#ffc070"
+      state-climate-cool-color: "#71c7ff"
+      state-climate-auto-color: var(--primary-color)
+      error-color: "#ff6f6f"
+      warning-color: "#ffc070"
+      success-color: "#8fe3bf"
+      info-color: "#5aa8ff"
+
+      # Controls
+      ha-switch-checked-background-color: var(--primary-color)
+
+      # Tessera's own
+      tessera-glow: "0 0 22px color-mix(in srgb, var(--tsr-entity-color) 60%, transparent)"
+
+    light:
+      # Base
+      primary-color: "#7c22d4"
+      accent-color: "#7c22d4"
+      primary-text-color: "#1a0a2e"
+      secondary-text-color: "#42206a"
+      disabled-text-color: "#9880b0"
+      text-primary-color: "#ffffff"
+      primary-background-color: "#d8c8ee"
+      secondary-background-color: "#e6d9f5"
+      card-background-color: "#efe6fa"
+      rgb-card-background-color: "239, 230, 250"
+      divider-color: "rgba(120, 70, 160, 0.2)"
+      sidebar-background-color: "#cdbce4"
+      app-header-background-color: "rgba(124, 34, 212, 0.15)"
+      code-editor-background-color: "#e2d4f2"
+      markdown-code-background-color: "#d6c4ea"
+
+      # Surfaces
+      ha-card-background: "rgba(255, 255, 255, 0.55)"
+      ha-card-border-color: "rgba(120, 70, 160, 0.14)"
+      ha-section-background-color: "rgba(255, 255, 255, 0.25)"
+      ha-dialog-surface-background: "rgba(240, 230, 252, 0.95)"
+      ha-bottom-sheet-surface-background: "rgba(240, 230, 252, 0.95)"
+      ha-color-fill-neutral-quiet-resting: "rgba(90, 40, 140, 0.05)"
+      ha-color-fill-neutral-quiet-hover: "rgba(90, 40, 140, 0.08)"
+      ha-color-fill-neutral-quiet-active: "rgba(90, 40, 140, 0.12)"
+      ha-color-fill-neutral-normal-resting: "rgba(90, 40, 140, 0.1)"
+      ha-color-fill-neutral-normal-hover: "rgba(90, 40, 140, 0.14)"
+      ha-color-fill-neutral-normal-active: "rgba(90, 40, 140, 0.18)"
+      ha-color-border-neutral-quiet: "rgba(120, 70, 160, 0.14)"
+      ha-color-fill-primary-quiet-resting: "rgba(124, 34, 212, 0.14)"
+      ha-color-fill-primary-loud-resting: var(--primary-color)
+      ha-color-on-primary-loud: "#ffffff"
+
+      # States
+      state-light-active-color: "#e8930c"
+      state-climate-heat-color: "#e8930c"
+      state-climate-cool-color: "#1f8fd6"
+      state-climate-auto-color: var(--primary-color)
+      error-color: "#d93b4b"
+      warning-color: "#d98a0b"
+      success-color: "#1f9d6a"
+      info-color: "#2f7bd9"
+
+      # Controls
+      ha-switch-checked-background-color: var(--primary-color)
+
+      # Tessera's own
+      tessera-glow: "0 0 14px color-mix(in srgb, var(--tsr-entity-color) 45%, transparent)"
