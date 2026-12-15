@@ -1,3 +1,22 @@
+import { TesseraBadge } from "./cards/badge";
+import { TesseraChipsCard } from "./cards/chips-card";
+import { TesseraHeadingCard } from "./cards/heading-card";
+import { TesseraChip } from "./shared/chip";
+import { registerBadge, registerCard, registerElement } from "./shared/register";
 import { VERSION } from "./version";
+
+registerElement("tessera-chip", TesseraChip);
+registerCard("tessera-chips-card", TesseraChipsCard, {
+  name: "Tessera chips",
+  description: "A row of chips: entity states, texts and icon buttons with a count.",
+});
+registerCard("tessera-heading-card", TesseraHeadingCard, {
+  name: "Tessera heading",
+  description: "A section header with icon, title, meta text and buttons, or a separator line.",
+});
+registerBadge("tessera-badge", TesseraBadge, {
+  name: "Tessera badge",
+  description: "One chip in the view's badge row: an entity, a text or an icon button.",
+});
 
 console.info(`%c TESSERA %c ${VERSION} `, "color:#fff;background:#7c3aed;font-weight:700", "color:#7c3aed;background:#fff");
