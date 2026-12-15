@@ -113,6 +113,11 @@ code by `npm run map`. Installing and releasing is in `README.md`.
 - **Nested elements and `styles`**: CSS in a card's `styles` reaches only that card's shadow root. Chips are their
   own elements: style them through the `chip*` parts under `style:` (inherited as variables) or each chip's own
   `styles`.
+- **`--tsr-<part>-<prop>` names are taken**: they carry the `style:` options. A card's own runtime variable must
+  not match one (a per-button `--tsr-mode-color` silently overrode the `mode` part's colour); use another name,
+  such as `--tsr-hvac-mode-color`.
+- **Native `<select>` value**: Lit sets `.value` before the options exist, so the selection is lost. Put the value
+  in `data-value` and set it in `updated()` (see the climate card).
 - **HA's late formatters**: HA first passes `hass` with formatters that know no units or translations, then
   replaces `formatEntityState` once the entity registry and translations load. `TesseraElement.shouldUpdate`
   re-renders when those functions change; a card that caches formatted text must do the same.

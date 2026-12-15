@@ -12,6 +12,7 @@ The cards and the badge, one file each: config, style parts, editor form, render
 - `src/cards/badge.ts`: The view badge `tessera-badge`: one chip in the view's badge row.
 - `src/cards/button-card.ts`: The button card `tessera-button-card`: one entity as a compact, large or icon button, with progress or slider.
 - `src/cards/chips-card.ts`: The chips card `tessera-chips-card`: a wrapping row of chips with an alignment.
+- `src/cards/climate-card.ts`: The climate card `tessera-climate-card`: header, power row, target setpoint(s), HVAC modes, extra controls and room tiles.
 - `src/cards/heading-card.ts`: The heading card `tessera-heading-card`: section header with buttons, or a separator line.
 - `src/cards/sensor-card.ts`: The sensor card `tessera-sensor-card`: a room tile with a big value, secondary values and optional extras.
 
@@ -60,6 +61,7 @@ Vitest unit and render tests, with a fake `hass` and stand-ins for HA elements.
 - `test/actions.test.ts`: Tests for gestures, running actions.
 - `test/button.test.ts`: Tests for button card.
 - `test/chips.test.ts`: Tests for chips card, badge, chips card grid size.
+- `test/climate.test.ts`: Tests for climate card.
 - `test/colors.test.ts`: Tests for state colours, colour helpers.
 - `test/heading.test.ts`: Tests for heading card.
 - `test/helpers/hass.ts`: A fake `hass` and websocket connection for tests.

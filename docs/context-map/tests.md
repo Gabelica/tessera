@@ -13,6 +13,8 @@ Vitest unit and render tests, with a fake `hass` and stand-ins for HA elements.
   - `describe("chips card")`: renders an entity chip with its state and the HA state colour; draws a button chip as a square with a count dot that hides at 0; takes the colour of the first matching colour condition and marks the chip active; hides chips whose visibility conditions fail; sends the chip's tap action to HA; applies the card's style: as host variables; offers every option in the visual editor
   - `describe("badge")`: renders one chip, with chip_type picking the type
   - `describe("chips card grid size")`: grows with its content, so wrapped chips never overlap the next card
+- **`test/climate.test.ts`**: Tests for climate card.
+  - `describe("climate card")`: draws the panel preset: header with power, target well, mode buttons; sends several + taps as one change after the debounce and shows the pending value; keeps the target within the entity's range; shows low and high setpoints for heat_cool; sets the mode and turns off through turn_off; hides the power button when the entity has no off mode; draws the compact preset: power row with a mode dropdown, controls hidden while off; draws room tiles with the sensor card; dims and disables controls when unavailable; offers every option in the visual editor
 - **`test/colors.test.ts`**: Tests for state colours, colour helpers.
   - `describe("state colours")`: follows HA's lookup chain for an active entity; puts the device class first when there is one; uses a light's own colour when it is on; uses HA's unavailable colour; knows active states per domain
   - `describe("colour helpers")`: maps names and builds color-mix

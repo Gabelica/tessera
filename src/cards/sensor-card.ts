@@ -109,6 +109,15 @@ export class TesseraSensorCard extends TesseraElement<SensorCardConfig> {
   private loadedKey?: string;
   private refresh?: ReturnType<typeof setInterval>;
 
+  private tileConfig?: Omit<SensorCardConfig, "type">;
+
+  /** Sets the config from another card's list entry (the climate card's `sensors:`), without a `type`. */
+  set tile(config: Omit<SensorCardConfig, "type">) {
+    if (config === this.tileConfig) return;
+    this.tileConfig = config;
+    this.setConfig({ type: "custom:tessera-sensor-card", ...config });
+  }
+
   static override styles = [
     css`
       :host {

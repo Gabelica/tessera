@@ -19,6 +19,35 @@ The cards and the badge, one file each: config, style parts, editor form, render
   - interface `ChipsCardConfig`: Config of `tessera-chips-card`.
   - `CHIPS_CARD_PARTS`: Parts of the chips card itself; the chip parts apply to every chip in it.
   - class `TesseraChipsCard`: A row of chips (entity, text or button chips) that wraps when it does not fit.
+- **`src/cards/climate-card.ts`**: The climate card `tessera-climate-card`: header, power row, target setpoint(s), HVAC modes, extra controls and room tiles.
+  - type `ClimateSection`: The card's sections, in the order they are drawn.
+  - interface `ClimateModeConfig`: One HVAC mode in `modes.list`.
+  - interface `ExtraControlConfig`: One extra control: fan, swing or preset mode, as a dropdown or buttons.
+  - interface `ClimateCardConfig`: Config of `tessera-climate-card`.
+  - `CLIMATE_PARTS`: Style parts of the climate card.
+  - class `TesseraClimateCard`: One climate entity as a panel: a header with a power button or a coloured power row, the target temperature (one setpoint, or low and high for `heat_cool`) with − and +, the HVAC modes as buttons, icons or a dropdown, optional fan, swing and preset controls, and room tiles drawn by the sensor card.
+    - `unit`: The temperature unit: the card's `target.unit`, else HA's unit system.
+    - `step`: The step for − and +: the card's, else the entity's `target_temp_step`, else 1 for °F and 0.5 for °C.
+    - `isDual`: Whether the entity uses low and high setpoints now.
+    - `modes`: The HVAC modes the card offers: `modes.list` in its order, else the entity's modes without `off`.
+    - `modeColor`: A mode's colour: its own `color`, else HA's `state-climate-<mode>-color`.
+    - `modeName`: A mode's label: its own `name`, else HA's translated state.
+    - `modeIcon`: A mode's icon: its own `icon`, else the usual MDI icon for it.
+    - `haptic`: Light haptic feedback for a control tap, unless `haptics: false`.
+    - `togglePower`: Turns the entity on or off, through `turn_on`/`turn_off` when supported, else through its HVAC mode.
+    - `setMode`: Sets an HVAC mode and shows it at once; the old one returns if HA does not confirm it within 5 s.
+    - `setExtra`: Sets a fan, swing or preset mode.
+    - `stepTarget`: One − or + tap: moves the pending setpoint by a step within the entity's range and restarts the debounce.
+    - `sendTemperature`: Sends the pending setpoints in one `set_temperature` call.
+    - `renderValue`: A setpoint as text with the unit raised, like the old card.
+    - `renderHeader`: The header: icon, name (tap for more-info), optional current temperature, round power button.
+    - `formatTemp`: A temperature with the unit, for the header and the current reading.
+    - `renderPowerRow`: The power row: power icon, state text and the mode dropdown; coloured by the HVAC mode while on.
+    - `renderTarget`: The target section: one setpoint, or low and high side by side, each with − and +.
+    - `renderModeDropdown`: The HVAC mode dropdown (with `off` when the entity has it).
+    - `renderModes`: The HVAC modes as buttons with names, as icons, or as a dropdown.
+    - `renderExtras`: Fan, swing and preset controls, each as a dropdown or a row of buttons.
+    - `renderSensors`: The room tiles, drawn by the sensor card in a two-column grid.
 - **`src/cards/heading-card.ts`**: The heading card `tessera-heading-card`: section header with buttons, or a separator line.
   - type `LinePosition`: Where the separator line is drawn, relative to the title.
   - interface `HeadingCardConfig`: Config of `tessera-heading-card`.
@@ -32,6 +61,7 @@ The cards and the badge, one file each: config, style parts, editor form, render
   - interface `SensorCardConfig`: Config of `tessera-sensor-card`.
   - `SENSOR_PARTS`: Style parts of the sensor card.
   - class `TesseraSensorCard`: One sensor as a tile: icon, name, the main value with unit, smaller secondary values (for example humidity next to temperature), and optional extras: a trend arrow, a sparkline, today's minimum and maximum, and a value colour from `color_thresholds`.
+    - `tile`: Sets the config from another card's list entry (the climate card's `sensors:`), without a `type`.
     - `historyHours`: Hours of history the extras need: the longer of the sparkline and the trend period; 0 for none.
     - `load`: Fetches history and statistics for the extras, once per config and again every ten minutes.
     - `valueText`: The main value with unit: `decimals` and `unit` when set, else HA's own formatting.
@@ -44,6 +74,7 @@ The cards and the badge, one file each: config, style parts, editor form, render
 |---|---|---|---|
 | `tessera-chip` | helper | `TesseraChip` |  |
 | `tessera-button-card` | card | `TesseraButtonCard` | Tessera button |
+| `tessera-climate-card` | card | `TesseraClimateCard` | Tessera climate |
 | `tessera-chips-card` | card | `TesseraChipsCard` | Tessera chips |
 | `tessera-heading-card` | card | `TesseraHeadingCard` | Tessera heading |
 | `tessera-sensor-card` | card | `TesseraSensorCard` | Tessera sensor |
@@ -85,6 +116,25 @@ Names accepted under `style:`; each property is also a theme variable `--tessera
 | `icon` | `.icon` | color, icon_size |
 | `text` | `.text` | font_size, font_weight |
 | `count` | `.count` | background_color, color, font_size |
+
+### `CLIMATE_PARTS` (`src/cards/climate-card.ts`)
+
+| Part | Selector | Properties |
+|---|---|---|
+| `card` | `ha-card` | background_color, blur, border_radius, border_width, border_color, box_shadow |
+| `icon` | `.header .icon` | color, icon_size |
+| `name` | `.header .name` | color, font_size, font_weight |
+| `meta` | `.header .meta` | color, font_size |
+| `power` | `.power` | background_color, color, icon_size |
+| `power_active` | `.power.on` | background_color, color, box_shadow |
+| `power_row` | `.power-row` | background_color, border_radius, color, font_size |
+| `power_row_active` | `.power-row.on` | background_color, color |
+| `target` | `.target` | background_color, border_radius |
+| `target_button` | `.step` | background_color, color, border_radius, icon_size |
+| `target_value` | `.value` | color, font_size, font_weight |
+| `mode` | `.mode` | background_color, border_width, border_color, border_radius, color, font_size, font_weight |
+| `mode_active` | `.mode.active` | background_color, border_color, color |
+| `dropdown` | `.dropdown` | background_color, color, border_radius, font_size |
 
 ### `HEADING_PARTS` (`src/cards/heading-card.ts`)
 
