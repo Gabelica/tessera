@@ -7,3 +7,4 @@ node_modules/
 # Local agent workflow rules (not part of the project)
 CLAUDE.local.md
 .claude/settings.local.json
+dist/
