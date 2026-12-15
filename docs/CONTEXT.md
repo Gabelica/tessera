@@ -21,16 +21,17 @@ releasing is in `README.md`.
 
 | Path | Role |
 |---|---|
-| `src/cards/` | One file per card (`tessera-<name>-card`), plus badges (`tessera-badge`, `tessera-heading-badge`) |
+| `src/cards/` | One file per card (`tessera-<name>-card`), plus the badge (`tessera-badge`) and tile card features |
 | `src/shared/` | Base class, action handling, theme tokens, style resolution, template rendering, formatting, chart drawing, chip and segmented components shared by several cards |
 | `themes/tessera.yaml` | The one Tessera theme, `modes: light` and `dark` |
 | `dev/` | Preview page with a mocked `hass`; also built into the public demo page |
 | `dist/tessera.js` | The single bundle HACS installs |
 
 - **Catalogue:** button (optional `progress:`), climate, media (presets `big` and `small`), sensor, number list,
-  segmented selector, graph, popup, alert bar, separator, clock, chips card, badge, heading badge.
-- **Not in the library:** layout (views, sections, heading cards are HA's own; the library only adds
-  `tessera-heading-badge`), and weather, calendar, vacuum, status-row, todo, WiFi and stat cards (native or
+  segmented selector, graph, popup, alert bar, separator, clock, chips card, badge, heading card. The segmented
+  selector, the progress bar and the coloured slider also ship as features for HA's tile card.
+- **Not in the library:** layout (views and sections are HA's own; headers come from `tessera-heading-card` or a
+  card's own optional header, because HA's heading card editor cannot add custom heading badges), and weather, calendar, vacuum, status-row, todo, WiFi and stat cards (native or
   established HACS cards cover them; the theme styles them).
 - **Popup:** opens on a URL hash, holds any cards, auto-opens on HA conditions (limitable by `user` and `screen`),
   swipe down to close. Confirmations use HA's own `confirmation:`; an action's `message:` shows HA's snackbar.
