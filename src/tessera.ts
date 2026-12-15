@@ -14,7 +14,8 @@ import { TesseraSegmentedCard } from "./cards/segmented-card";
 import { TesseraSensorCard } from "./cards/sensor-card";
 import { TesseraChip } from "./shared/chip";
 import { TesseraSegmented } from "./shared/segmented";
-import { registerBadge, registerCard, registerElement } from "./shared/register";
+import { registerBadge, registerCard, registerElement, registerFeature } from "./shared/register";
+import { TesseraProgressFeature, TesseraSegmentedFeature, TesseraSliderFeature } from "./cards/tile-features";
 import { VERSION } from "./version";
 
 registerElement("tessera-chip", TesseraChip);
@@ -73,5 +74,9 @@ registerBadge("tessera-badge", TesseraBadge, {
   name: "Tessera badge",
   description: "One chip in the view's badge row: an entity, a text or an icon button.",
 });
+
+registerFeature("tessera-segmented-feature", TesseraSegmentedFeature, "Tessera segmented selector");
+registerFeature("tessera-progress-feature", TesseraProgressFeature, "Tessera progress bar");
+registerFeature("tessera-slider-feature", TesseraSliderFeature, "Tessera slider");
 
 console.info(`%c TESSERA %c ${VERSION} `, "color:#fff;background:#7c3aed;font-weight:700", "color:#7c3aed;background:#fff");

@@ -115,11 +115,14 @@ Code every card uses: base element, styles, colours, templates, actions, chips, 
   - `formatDuration`: Formats seconds as "m:ss" or "h:mm:ss".
   - `timerRemaining`: Seconds left on a timer entity: from `finishes_at` while active, from `remaining` while paused.
   - `computeProgress`: The progress value of a button, or undefined when there is nothing to show (source none, entity missing, light off, timer idle).
+- **`src/shared/range.ts`**: The coloured range slider shared by the number list and the slider tile feature: thin Dom track or thick bar.
+  - `rangeStyles`: CSS for `input.slider` (`type="range"`) with a filled track: `--p` on the input is the fill in percent.
 - **`src/shared/register.ts`**: Registering elements with the browser and with HA's card and badge pickers.
   - interface `PickerEntry`: What HA's card and badge pickers show for a Tessera element.
   - `registerCard`: Defines a card element and lists it in HA's card picker.
   - `registerBadge`: Defines a badge element and lists it in HA's badge picker.
   - `registerElement`: Defines a helper element that is no card (editors, shared components).
+  - `registerFeature`: Defines a tile card feature and lists it in HA's feature picker.
 - **`src/shared/segmented.ts`**: The segmented selector element `tessera-segmented`: labelled choices on a track, from an entity's options or a manual list.
   - interface `SegmentOption`: One manual choice.
   - interface `SegmentedConfig`: Config of the segmented selector, as its own card and as `selector:` in the number list.
@@ -129,6 +132,7 @@ Code every card uses: base element, styles, colours, templates, actions, chips, 
   - `segmentedEntities`: Entities a segmented config depends on (its entity and those in `active` conditions).
   - class `TesseraSegmented`: Labelled choices on a track with the active one filled: an entity's options (select, vacuum fan speed, climate modes, media source, fan, water heater and humidifier modes) or a manual list whose items have their own `active` test and `tap_action`.
     - `segment`: The selector's config, set by the card that holds it.
+    - `revealActive`: When the choices overflow the track, scrolls a newly active choice (or, on a resize, the active one) to its middle.
     - `setPending`: Marks a choice as pending until HA confirms it.
     - `valueLabel`: The label of an entity value: `labels`, else HA's translation.
     - `choices`: The choices to draw: the manual list, or the entity's list after `order` and `exclude`.

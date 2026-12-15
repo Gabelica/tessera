@@ -41,3 +41,14 @@ export function registerBadge(tag: string, element: CustomElementConstructor, en
 export function registerElement(tag: string, element: CustomElementConstructor): void {
   define(tag, element);
 }
+
+/** Defines a tile card feature and lists it in HA's feature picker. */
+export function registerFeature(
+  tag: string,
+  element: CustomElementConstructor & { isSupported?: (hass: never, context: never) => boolean },
+  name: string,
+): void {
+  if (!define(tag, element)) return;
+  window.customCardFeatures = window.customCardFeatures ?? [];
+  window.customCardFeatures.push({ type: tag, name, configurable: true, isSupported: element.isSupported });
+}

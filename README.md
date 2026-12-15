@@ -26,8 +26,16 @@ override what it needs.
 | Heading | `custom:tessera-heading-card` | A section header with icon, title, subtitle, meta text and chip buttons, or a separator line |
 | Badge | `custom:tessera-badge` | One chip in the view's badge row |
 
-Planned: button (with optional progress bar), climate, media player, sensor, number list, segmented selector,
-graph, popup, alert bar and clock, plus features for Home Assistant's tile card.
+### Tile card features
+
+Three controls also work inside Home Assistant's own tile card (Features → Add feature). They use the tile's
+entity unless they name their own, and its colour.
+
+| Feature | Type | What it is |
+|---|---|---|
+| Segmented selector | `custom:tessera-segmented-feature` | Labelled choices on a track, for select helpers, climate, fan and media modes, vacuum fan speeds or manual choices |
+| Progress bar | `custom:tessera-progress-feature` | Brightness, a timer's time left, a numeric state, an attribute or a template, as a thin bar or a full-height bar with the value |
+| Slider | `custom:tessera-slider-feature` | A thick bar or thin track for any number: input_number, number, light brightness, cover position, volume, fan speed, climate setpoints; optional − and + and the value |
 
 Every option is in the visual editor. Each card's parts can be styled under `style:` (for example
 `style: { chip: { border_radius: 8 } }`), in the theme as `--tessera-<card>-<part>-<property>`, or with CSS

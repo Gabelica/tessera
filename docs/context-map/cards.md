@@ -175,6 +175,28 @@ The cards and the badge, one file each: config, style parts, editor form, render
     - `valueText`: The main value with unit: `decimals` and `unit` when set, else HA's own formatting.
     - `formatNumber`: A number as the main value would show it (for min and max).
     - `renderSparkline`: The sparkline SVG from the history plus the current value.
+- **`src/cards/tile-features.ts`**: Tile card features: the segmented selector, a progress bar and the coloured slider inside HA's own tile card.
+  - interface `FeatureContext`: What HA's tile card passes to a feature: the tile's entity.
+  - type `SegmentedFeatureConfig`: Config of `tessera-segmented-feature`: the segmented selector's options.
+  - `SEGMENTED_FEATURE_PARTS`: Style parts of the segmented feature.
+  - class `TesseraSegmentedFeature`: The segmented selector (labelled choices on a track) as a feature of HA's tile card.
+    - `isSupported`: HA's feature picker offers it for entities with choices (select, climate modes, fan presets, ...).
+  - interface `ProgressFeatureConfig`: Config of `tessera-progress-feature`: the button's `progress:` options, with the entity from the tile.
+  - `PROGRESS_FEATURE_PARTS`: Style parts of the progress feature.
+  - `defaultProgressSource`: The progress source that fits an entity's domain.
+  - class `TesseraProgressFeature`: A progress bar in a tile: brightness, a timer's time left, a numeric state, an attribute or a template as 0 to 100, as a thin bar with the value beside it or as a bar the height of a feature with the value inside.
+    - `isSupported`: Offered for every entity; the source decides what it shows.
+    - `syncTick`: Redraws every second while a timer runs.
+  - interface `SliderFeatureConfig`: Config of `tessera-slider-feature`.
+  - `SLIDER_FEATURE_PARTS`: Style parts of the slider feature.
+  - class `TesseraSliderFeature`: The number list's coloured slider in a tile, for any entity with a number: input_number and number, light brightness, cover position, media volume, fan speed, climate setpoints.
+    - `isSupported`: Offered for entities with a number the slider can set.
+    - `info`: The entity's number with the feature's own range and step applied.
+    - `send`: Sends a value and keeps showing it until HA confirms it, at most 4 s.
+    - `onInput`: Slider input: shows the value, and with `live_update` sends it at most every 200 ms.
+    - `onChange`: Slider release: sends the final value.
+    - `stepBy`: One − or + tap: moves a step and sends after 700 ms without another tap.
+    - `format`: A value with as many decimals as the step needs, and the unit.
 
 ## Elements
 
@@ -383,6 +405,24 @@ Names accepted under `style:`; each property is also a theme variable `--tessera
 | `trend` | `.trend` | color, icon_size |
 | `min_max` | `.min-max` | color, font_size |
 | `sparkline` | `.sparkline` | color |
+
+### `PROGRESS_FEATURE_PARTS` (`src/cards/tile-features.ts`)
+
+| Part | Selector | Properties |
+|---|---|---|
+| `track` | `.track` | background_color, border_radius |
+| `bar` | `.bar` | background_color |
+| `value` | `.value` | color, font_size, font_weight |
+
+### `SLIDER_FEATURE_PARTS` (`src/cards/tile-features.ts`)
+
+| Part | Selector | Properties |
+|---|---|---|
+| `track` | `.slider` | background_color |
+| `fill` | `.slider` | background_color |
+| `thumb` | `.slider` | background_color |
+| `value` | `.value` | color, font_size, font_weight |
+| `step_button` | `.step` | background_color, color, border_radius, icon_size |
 
 ### `CHIP_PARTS` (`src/shared/chip.ts`)
 

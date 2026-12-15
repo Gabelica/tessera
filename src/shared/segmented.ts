@@ -173,6 +173,8 @@ export class TesseraSegmented extends TesseraElement<SegmentedConfig & { type: s
         gap: 2px;
         overflow-x: auto;
         scrollbar-width: none;
+        position: relative;
+        overscroll-behavior-x: contain;
       }
       :host([layout="fill"]) .track {
         display: flex;
@@ -222,11 +224,6 @@ export class TesseraSegmented extends TesseraElement<SegmentedConfig & { type: s
     return segmentedEntities(this.config);
   }
 
-  override disconnectedCallback(): void {
-    super.disconnectedCallback();
-    clearTimeout(this.pendingTimer);
-  }
-
   protected override updated(changed: PropertyValues): void {
     super.updated(changed);
     this.setAttribute("layout", this.config?.layout ?? "fit");
@@ -235,6 +232,37 @@ export class TesseraSegmented extends TesseraElement<SegmentedConfig & { type: s
       const source = entity ? choiceSource(entity, this.config?.attribute) : undefined;
       if (source?.current === this.pending) this.pending = undefined;
     }
+    this.revealActive();
+  }
+
+  private shownActive?: Element;
+  private resizer?: ResizeObserver;
+
+  override connectedCallback(): void {
+    super.connectedCallback();
+    // The track is often measured before the card around it has its width; centre again once it has.
+    if (typeof ResizeObserver === "function") {
+      this.resizer = new ResizeObserver(() => this.revealActive(true));
+      this.resizer.observe(this);
+    }
+  }
+
+  override disconnectedCallback(): void {
+    super.disconnectedCallback();
+    clearTimeout(this.pendingTimer);
+    this.resizer?.disconnect();
+    this.resizer = undefined;
+  }
+
+  /** When the choices overflow the track, scrolls a newly active choice (or, on a resize, the active one) to its middle. */
+  private revealActive(force = false): void {
+    const track = this.renderRoot.querySelector(".track") as HTMLElement | null;
+    const active = track?.querySelector(".option.active") as HTMLElement | null;
+    if (!track || !active || (active === this.shownActive && !force)) return;
+    this.shownActive = active;
+    if (track.scrollWidth <= track.clientWidth) return;
+    const target = active.offsetLeft - (track.clientWidth - active.offsetWidth) / 2;
+    track.scrollLeft = Math.max(0, Math.min(target, track.scrollWidth - track.clientWidth));
   }
 
   /** Marks a choice as pending until HA confirms it. */

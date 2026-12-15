@@ -9,6 +9,7 @@ import { actionsSchema, configForm, styleSchema, type ConfigForm, type Schema } 
 import { entityName } from "../shared/entity";
 import { NUMBER_DOMAINS, numberInfo, snap, stepDecimals, type NumberInfo, type Setpoint } from "../shared/number";
 import { SEGMENT_PARTS, segmentedEntities, type SegmentedConfig } from "../shared/segmented";
+import { rangeStyles } from "../shared/range";
 import { hostStyleVars, partStyles, partVar, type PartDefinition } from "../shared/style";
 import type { BaseCardConfig, HassEntity, PartStyle } from "../shared/types";
 import { segmentedSchema } from "./segmented-card";
@@ -188,70 +189,8 @@ export class TesseraNumberListCard extends TesseraElement<NumberListCardConfig> 
         outline: 2px solid var(--primary-color);
         outline-offset: 2px;
       }
-      .slider {
-        -webkit-appearance: none;
-        appearance: none;
-        flex: 1 1 auto;
-        width: 100%;
-        min-width: 0;
-        height: 28px;
-        margin: 0;
-        background: transparent;
-        cursor: pointer;
-        --tsr-track: linear-gradient(90deg, ${FILL} var(--p, 50%), ${TRACK} var(--p, 50%));
-      }
-      .slider::-webkit-slider-runnable-track {
-        height: 6px;
-        border-radius: 3px;
-        background: var(--tsr-track);
-      }
-      .slider::-moz-range-track {
-        height: 6px;
-        border-radius: 3px;
-        background: var(--tsr-track);
-      }
-      .slider::-webkit-slider-thumb {
-        -webkit-appearance: none;
-        width: 22px;
-        height: 22px;
-        border-radius: 50%;
-        background: ${THUMB};
-        margin-top: -8px;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-      }
-      .slider::-moz-range-thumb {
-        width: 22px;
-        height: 22px;
-        border: 0;
-        border-radius: 50%;
-        background: ${THUMB};
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-      }
-      .slider.thick {
-        height: var(--control-slider-thickness, 40px);
-      }
-      .slider.thick::-webkit-slider-runnable-track {
-        height: var(--control-slider-thickness, 40px);
-        border-radius: var(--control-slider-border-radius, 12px);
-      }
-      .slider.thick::-moz-range-track {
-        height: var(--control-slider-thickness, 40px);
-        border-radius: var(--control-slider-border-radius, 12px);
-      }
-      .slider.thick::-webkit-slider-thumb {
-        width: 4px;
-        height: 24px;
-        border-radius: 2px;
-        margin-top: calc((var(--control-slider-thickness, 40px) - 24px) / 2);
-        box-shadow: none;
-      }
-      .slider.thick::-moz-range-thumb {
-        width: 4px;
-        height: 24px;
-        border-radius: 2px;
-        box-shadow: none;
-      }
     `,
+    rangeStyles(FILL, TRACK, THUMB),
     partStyles("number-list-card", RULE_PARTS),
   ];
 

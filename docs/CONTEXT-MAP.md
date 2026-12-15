@@ -22,6 +22,7 @@ The cards and the badge, one file each: config, style parts, editor form, render
 - `src/cards/popup-card.ts`: The popup card `tessera-popup-card`: any cards in a sheet that opens on a URL hash or on HA conditions.
 - `src/cards/segmented-card.ts`: The segmented card `tessera-segmented-card`: one segmented selector (title and labelled choices) as a card.
 - `src/cards/sensor-card.ts`: The sensor card `tessera-sensor-card`: a room tile with a big value, secondary values and optional extras.
+- `src/cards/tile-features.ts`: Tile card features: the segmented selector, a progress bar and the coloured slider inside HA's own tile card.
 
 ## shared → `docs/context-map/shared.md`
 
@@ -40,6 +41,7 @@ Code every card uses: base element, styles, colours, templates, actions, chips, 
 - `src/shared/history.ts`: Recorder data for cards: an entity's numeric history and today's minimum and maximum from long-term statistics.
 - `src/shared/number.ts`: Number values per domain for the number list: value, range, step, unit, and the action that sets a value.
 - `src/shared/progress.ts`: Progress values for buttons and tiles: one source (brightness, timer, state, attribute, template) as 0 to 100.
+- `src/shared/range.ts`: The coloured range slider shared by the number list and the slider tile feature: thin Dom track or thick bar.
 - `src/shared/register.ts`: Registering elements with the browser and with HA's card and badge pickers.
 - `src/shared/segmented.ts`: The segmented selector element `tessera-segmented`: labelled choices on a track, from an entity's options or a manual list.
 - `src/shared/slider.ts`: Slider values per domain: what a button in slider mode shows (0 to 100) and which action sets it.
@@ -74,6 +76,7 @@ Vitest unit and render tests, with a fake `hass` and stand-ins for HA elements.
 - `test/climate.test.ts`: Tests for climate card.
 - `test/clock.test.ts`: Tests for clock card.
 - `test/colors.test.ts`: Tests for state colours, colour helpers.
+- `test/features.test.ts`: Tests for tile card features.
 - `test/graph.test.ts`: Tests for graph card.
 - `test/heading.test.ts`: Tests for heading card.
 - `test/helpers/hass.ts`: A fake `hass` and websocket connection for tests.
