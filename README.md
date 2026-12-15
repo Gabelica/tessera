@@ -11,7 +11,8 @@ override what it needs.
 ## Planned cards
 
 Button (with optional progress bar), climate, media player, sensor, number list, segmented selector, graph,
-popup, alert bar, separator, clock, chips, plus custom badges and heading badges.
+popup, alert bar, clock, chips, heading (with optional separator line), plus custom badges
+and features for Home Assistant's tile card.
 
 ## Theme
 
