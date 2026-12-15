@@ -118,6 +118,9 @@ code by `npm run map`. Installing and releasing is in `README.md`.
   such as `--tsr-hvac-mode-color`.
 - **Native `<select>` value**: Lit sets `.value` before the options exist, so the selection is lost. Put the value
   in `data-value` and set it in `updated()` (see the climate card).
+- **Hiding a card**: set `this.hidden` and fire `card-visibility-changed`; HA's `hui-card` then hides its wrapper,
+  so no empty grid cell is left. Set `connectedWhileHidden = true` so the card keeps updating and can show itself
+  again (see the media card's `hide_when_off`).
 - **HA's late formatters**: HA first passes `hass` with formatters that know no units or translations, then
   replaces `formatEntityState` once the entity registry and translations load. `TesseraElement.shouldUpdate`
   re-renders when those functions change; a card that caches formatted text must do the same.

@@ -3,6 +3,7 @@ import { TesseraBadge } from "./cards/badge";
 import { TesseraButtonCard } from "./cards/button-card";
 import { TesseraClimateCard } from "./cards/climate-card";
 import { TesseraChipsCard } from "./cards/chips-card";
+import { TesseraMediaCard } from "./cards/media-card";
 import { TesseraHeadingCard } from "./cards/heading-card";
 import { TesseraSensorCard } from "./cards/sensor-card";
 import { TesseraChip } from "./shared/chip";
@@ -25,6 +26,10 @@ registerCard("tessera-chips-card", TesseraChipsCard, {
 registerCard("tessera-heading-card", TesseraHeadingCard, {
   name: "Tessera heading",
   description: "A section header with icon, title, meta text and buttons, or a separator line.",
+});
+registerCard("tessera-media-card", TesseraMediaCard, {
+  name: "Tessera media",
+  description: "Any media player: the big player with artwork, progress, controls and volume, or one small row.",
 });
 registerCard("tessera-sensor-card", TesseraSensorCard, {
   name: "Tessera sensor",

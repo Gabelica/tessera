@@ -53,6 +53,22 @@ The cards and the badge, one file each: config, style parts, editor form, render
   - interface `HeadingCardConfig`: Config of `tessera-heading-card`.
   - `HEADING_PARTS`: Style parts of the heading card.
   - class `TesseraHeadingCard`: A section header: icon, title, subtitle and a meta text on the left, chip buttons on the right, and an optional line (a separator) before or after the title.
+- **`src/cards/media-card.ts`**: The media card `tessera-media-card`: any media player, as the big Dom player or a one-row small player.
+  - type `MediaControl`: A control the card can show; `controls` lists them in order.
+  - interface `MediaCardConfig`: Config of `tessera-media-card`.
+  - `MEDIA_PARTS`: Style parts of the media card.
+  - `formatPlayTime`: Seconds as m:ss, or h:mm:ss from an hour.
+  - `mediaPosition`: The playing position now, counted on from `media_position_updated_at` while playing.
+  - class `TesseraMediaCard`: Any media player: header, artwork (or blurred behind the card), title, artist and source, a live progress bar that seeks on tap, transport controls, volume, source and sound mode, and a speaker group row.
+    - `call`: Calls a `media_player` action on the card's entity, with haptic feedback.
+    - `seek`: Seeks to where the progress bar was tapped.
+    - `onVolume`: Volume slider input: shows the value at once and sends it at most every 200 ms, and once more at the end.
+    - `toggleGroupMember`: Adds a speaker to the player's group, or takes it out.
+    - `renderTransport`: One transport button, or nothing when the player cannot do it.
+    - `renderVolume`: The volume row: mute, − and +, the slider and the percentage, as `controls` lists them.
+    - `renderSelects`: The source and sound mode dropdowns.
+    - `renderGroup`: The speaker group row: one pill per `group_entities` player, on when it is in the group.
+    - `renderProgress`: The progress bar with optional times.
 - **`src/cards/sensor-card.ts`**: The sensor card `tessera-sensor-card`: a room tile with a big value, secondary values and optional extras.
   - interface `TrendConfig`: `trend:` options: an arrow from the change over `period` hours.
   - interface `SparklineConfig`: `sparkline:` options: a small line of the last `hours`.
@@ -77,6 +93,7 @@ The cards and the badge, one file each: config, style parts, editor form, render
 | `tessera-climate-card` | card | `TesseraClimateCard` | Tessera climate |
 | `tessera-chips-card` | card | `TesseraChipsCard` | Tessera chips |
 | `tessera-heading-card` | card | `TesseraHeadingCard` | Tessera heading |
+| `tessera-media-card` | card | `TesseraMediaCard` | Tessera media |
 | `tessera-sensor-card` | card | `TesseraSensorCard` | Tessera sensor |
 | `tessera-badge` | badge | `TesseraBadge` | Tessera badge |
 
@@ -150,6 +167,27 @@ Names accepted under `style:`; each property is also a theme variable `--tessera
 | `icon` | `.icon` | color, icon_size |
 | `text` | `.text` | font_size, font_weight |
 | `count` | `.count` | background_color, color, font_size |
+
+### `MEDIA_PARTS` (`src/cards/media-card.ts`)
+
+| Part | Selector | Properties |
+|---|---|---|
+| `card` | `ha-card` | background_color, blur, border_radius, border_width, border_color, box_shadow |
+| `icon` | `.header .icon` | color, icon_size |
+| `name` | `.header .name` | color, font_size, font_weight |
+| `meta` | `.header .meta` | color, font_size |
+| `artwork` | `.art` | border_radius, box_shadow, background_color |
+| `title` | `.title` | color, font_size, font_weight |
+| `artist` | `.artist` | color, font_size |
+| `source` | `.source` | color, font_size, icon_size |
+| `progress` | `.bar` | background_color |
+| `progress_track` | `.track` | background_color, border_radius |
+| `times` | `.times` | color, font_size |
+| `control` | `.ctl` | color, icon_size |
+| `control_active` | `.ctl.on` | color |
+| `play_button` | `.ctl.pp` | background_color, color, icon_size |
+| `volume` | `.volume` | color |
+| `dropdown` | `.dropdown` | background_color, color, border_radius, font_size |
 
 ### `SENSOR_PARTS` (`src/cards/sensor-card.ts`)
 

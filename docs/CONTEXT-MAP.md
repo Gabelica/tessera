@@ -14,6 +14,7 @@ The cards and the badge, one file each: config, style parts, editor form, render
 - `src/cards/chips-card.ts`: The chips card `tessera-chips-card`: a wrapping row of chips with an alignment.
 - `src/cards/climate-card.ts`: The climate card `tessera-climate-card`: header, power row, target setpoint(s), HVAC modes, extra controls and room tiles.
 - `src/cards/heading-card.ts`: The heading card `tessera-heading-card`: section header with buttons, or a separator line.
+- `src/cards/media-card.ts`: The media card `tessera-media-card`: any media player, as the big Dom player or a one-row small player.
 - `src/cards/sensor-card.ts`: The sensor card `tessera-sensor-card`: a room tile with a big value, secondary values and optional extras.
 
 ## shared → `docs/context-map/shared.md`
@@ -67,6 +68,7 @@ Vitest unit and render tests, with a fake `hass` and stand-ins for HA elements.
 - `test/helpers/hass.ts`: A fake `hass` and websocket connection for tests.
 - `test/helpers/render.ts`: Mounting cards in tests and waiting for nested renders.
 - `test/helpers/stubs.ts`: Plain stand-ins for HA's own elements, which do not exist outside HA.
+- `test/media.test.ts`: Tests for media card.
 - `test/progress.test.ts`: Tests for progress, slider values.
 - `test/sensor.test.ts`: Tests for sensor card, chart and history helpers.
 - `test/strings.test.ts`: Tests for strings.

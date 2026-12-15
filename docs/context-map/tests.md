@@ -32,6 +32,8 @@ Vitest unit and render tests, with a fake `hass` and stand-ins for HA elements.
   - `settle`: Waits until the element and every Tessera element inside it have rendered.
   - `root`: The shadow root of an element, typed loosely for queries.
 - **`test/helpers/stubs.ts`**: Plain stand-ins for HA's own elements, which do not exist outside HA.
+- **`test/media.test.ts`**: Tests for media card.
+  - `describe("media card")`: draws the big player: header, artwork, texts, progress with times, controls, volume; runs the controls; sets the volume and the source; leaves out controls the player cannot do; draws the small preset in one row with a thin progress line; hides itself when off with hide_when_off, and tells HA; joins and unjoins speakers; formats play times and counts the position on while playing; offers every option in the visual editor
 - **`test/progress.test.ts`**: Tests for progress, slider values.
   - `describe("progress")`: shows a light's brightness only while it is on; empties a running timer as time runs out and ticks; reads a paused timer's remaining time and hides an idle one; scales a numeric state or attribute between min and max; waits for a template to render before showing anything; parses and formats durations
   - `describe("slider values")`: maps each domain to 0 to 100 and back to the right action; scales number entities to their range and step
