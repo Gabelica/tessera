@@ -81,8 +81,15 @@ releasing is in `README.md`.
 ## Git
 
 - Remote `git@github.com:Gabelica/tessera.git`, default branch `main`.
-- Never push to `main`. Work on a branch (`<area>/<change>`), open a pull request assigned to `Gabelica`, and the
-  maintainer merges it on GitHub.
+- Never push to `main`. One branch per working session (`<area>/<change>`), unless the maintainer says otherwise.
+- Open the pull request (assigned to `Gabelica`) only when the maintainer says the session is done or asks for it.
+  The maintainer merges on GitHub.
+- Unit tests run on every pull request; a failing check blocks the merge (branch protection on `main`, switched on
+  with the CI setup).
+- Every merge to `main` publishes a release: the workflow builds `tessera.js`, tags `vX.Y.Z` and attaches
+  `tessera.js` and `themes/tessera.yaml`. The pull request's label `major`, `minor` or `patch` picks the bump; no
+  label means `patch`. The version exists only in the tag and the built bundle, never committed. `0.x` until the
+  maintainer's main dashboard runs on Tessera, then `1.0.0`.
 - Open work goes in GitHub issues.
 
 ## Gotchas
