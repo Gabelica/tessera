@@ -431,7 +431,8 @@ export class TesseraButtonCard extends TesseraElement<ButtonCardConfig> {
   getGridOptions() {
     const layout = this.config?.layout ?? "compact";
     if (layout === "icon") return { columns: 3, rows: 1, min_columns: 2 };
-    if (layout === "large") return { columns: 6, rows: 2, min_columns: 4 };
+    // Large buttons are as tall as their two text lines; a fixed two rows left empty space.
+    if (layout === "large") return { columns: 6, rows: "auto", min_columns: 4 };
     return { columns: 6, rows: 1, min_columns: 3 };
   }
 
