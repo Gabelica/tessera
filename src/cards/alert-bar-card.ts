@@ -49,6 +49,12 @@ const SEVERITY_ICON: Record<string, string> = {
   success: "mdi:check-circle-outline",
 };
 
+/**
+ * The opposite of the text colour on fills (`text-primary-color`): the gradient darkens under white text and
+ * lightens under dark text (Tessera's dark mode), so the text keeps its contrast across the banner.
+ */
+const AWAY_FROM_TEXT = "rgb(from var(--text-primary-color, #fff) calc(255 - r) calc(255 - g) calc(255 - b))";
+
 /** Style parts of the alert bar. The alert's background falls back to a gradient of its severity colour. */
 export const ALERT_BAR_PARTS: readonly PartDefinition[] = [
   {
@@ -56,7 +62,7 @@ export const ALERT_BAR_PARTS: readonly PartDefinition[] = [
     selector: ".alert",
     label: "Alert",
     fallback: {
-      background_color: "linear-gradient(90deg, var(--tsr-tone), color-mix(in srgb, var(--tsr-tone) 72%, black))",
+      background_color: `linear-gradient(90deg, var(--tsr-tone), color-mix(in srgb, var(--tsr-tone) 72%, ${AWAY_FROM_TEXT}))`,
       border_radius: "var(--ha-card-border-radius, 16px)",
       box_shadow: "none",
       color: "var(--text-primary-color, #fff)",
@@ -68,7 +74,7 @@ export const ALERT_BAR_PARTS: readonly PartDefinition[] = [
     name: "action",
     selector: ".action",
     label: "Action label",
-    fallback: { background_color: "rgba(255, 255, 255, 0.18)", color: "inherit", border_radius: "999px", font_size: "13px" },
+    fallback: { background_color: "color-mix(in srgb, var(--text-primary-color, #fff) 20%, transparent)", color: "inherit", border_radius: "999px", font_size: "13px" },
   },
 ];
 

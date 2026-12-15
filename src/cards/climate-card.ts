@@ -181,8 +181,8 @@ export const CLIMATE_PARTS: readonly PartDefinition[] = [
     selector: ".dropdown",
     label: "Dropdown",
     fallback: {
-      background_color: "var(--ha-color-fill-neutral-normal-resting, var(--secondary-background-color))",
-      color: "var(--primary-text-color)",
+      background_color: "var(--tsr-on-fill-dropdown, var(--ha-color-fill-neutral-normal-resting, var(--secondary-background-color)))",
+      color: "var(--tsr-on-fill-text, var(--primary-text-color))",
       border_radius: "var(--ha-border-radius-pill, 999px)",
       font_size: "var(--ha-font-size-m, 14px)",
     },
@@ -307,6 +307,11 @@ export class TesseraClimateCard extends TesseraElement<ClimateCardConfig> {
         -webkit-user-select: none;
         outline: none;
         transition: background-color var(--ha-animation-duration-normal, 200ms) ease;
+      }
+      /* On the coloured row, the dropdown takes the row's text colour and a tint of it. */
+      .power-row.on {
+        --tsr-on-fill-text: currentColor;
+        --tsr-on-fill-dropdown: color-mix(in srgb, currentColor 14%, transparent);
       }
       .power-row .power-icon {
         width: 40px;
@@ -442,7 +447,7 @@ export class TesseraClimateCard extends TesseraElement<ClimateCardConfig> {
         transform: translateY(-50%);
         pointer-events: none;
         --mdc-icon-size: 18px;
-        color: var(--tsr-dropdown-color, var(--primary-text-color));
+        color: var(--tsr-dropdown-color, var(--tsr-on-fill-text, var(--primary-text-color)));
       }
       .dropdown option {
         color: initial;

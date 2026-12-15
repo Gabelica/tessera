@@ -132,6 +132,10 @@ code by `npm run map`. Installing and releasing is in `README.md`.
   shadow root so the view's theme applies and child cards' `hass-action` events reach HA.
 - **Demo page on GitHub Pages**: the `Demo page` workflow deploys only when the repository's Pages source is set
   to "GitHub Actions"; otherwise its deploy job fails (the release itself is not affected).
+- **Text on coloured fills**: use `--text-primary-color` (HA's "text on a primary-coloured fill"), never white.
+  Tessera's dark mode uses light pastel fills with dark text there. A gradient or tint over a fill moves away
+  from that text colour (see `AWAY_FROM_TEXT` in the alert bar), not towards black. A control inside a coloured
+  fill takes the fill's text colour (the climate power row's dropdown).
 - **rgb variables**: HA derives `--rgb-<name>` only for theme values written as hex. Values written as `rgba()`
   need their `rgb-` triplet set by hand, as a bare `"r, g, b"`.
 
