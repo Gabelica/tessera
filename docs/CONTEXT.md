@@ -28,8 +28,14 @@ releasing is in `README.md`.
 | `dist/tessera.js` | The single bundle HACS installs |
 
 - **Catalogue:** button (optional `progress:`), climate, media (presets `big` and `small`), sensor, number list,
-  segmented selector, graph, popup, alert bar, separator, clock, chips card, badge, heading badge. Layout
-  (views, sections, headings) is HA's own and not part of the library.
+  segmented selector, graph, popup, alert bar, separator, clock, chips card, badge, heading badge.
+- **Not in the library:** layout (views, sections, heading cards are HA's own; the library only adds
+  `tessera-heading-badge`), and weather, calendar, vacuum, status-row, todo, WiFi and stat cards (native or
+  established HACS cards cover them; the theme styles them).
+- **Popup:** opens on a URL hash, holds any cards, auto-opens on HA conditions (limitable by `user` and `screen`),
+  swipe down to close. Confirmations use HA's own `confirmation:`; an action's `message:` shows HA's snackbar.
+- **Graph:** mini-graph-card's option set plus `grid_lines`, `bands`, `points: last`, `x_axis_labels` and
+  `color_mode`. Forecast charts are not in scope.
 - **Stack:** Lit + TypeScript + rollup, one bundle (same setup as `Gabelica/progress-button`).
 - **Related repos:** `Gabelica/clock-card` and `Gabelica/progress-button` move into this library and are archived
   after it ships. Their config option names stay working as aliases.
@@ -37,7 +43,7 @@ releasing is in `README.md`.
 
 ## Rules
 
-1. **No card code before the maintainer says the plan is final.** The user decided this on 2026-12-15. Until then
+1. **No card code before the maintainer says the plan is final.** Until then
    only planning documents and project scaffolding change.
 2. **Every visual property resolves in this order: card config, card-specific theme variable
    (`--tessera-<card>-<part>-<property>`), library-wide theme variable (`--tessera-<property>`), HA token, built-in
@@ -56,6 +62,8 @@ releasing is in `README.md`.
    `strings:`. A YAML-only option is a bug.
 8. **No card-mod, no bundled fonts, no background images** in the library or the theme.
 9. **`docs/CONTEXT-MAP.md` is generated** (once it exists). Never edit it by hand.
+10. **Repo docs describe the current state only: no dates, no decision log, no change history.** Git and GitHub
+    (commits, pull requests, issues) keep the history. Dated decisions go in the vault planning notes.
 
 ## How to work
 
@@ -72,7 +80,7 @@ releasing is in `README.md`.
 
 ## Git
 
-- Remote `git@github.com:Gabelica/tessera.git` (not created yet), default branch `main`.
+- Remote `git@github.com:Gabelica/tessera.git`, default branch `main`.
 - Never push to `main`. Work on a branch (`<area>/<change>`), open a pull request assigned to `Gabelica`, and the
   maintainer merges it on GitHub.
 - Open work goes in GitHub issues.
@@ -86,25 +94,10 @@ releasing is in `README.md`.
 - **Popup editor**: the popup's `cards:` editor reuses HA's internal `hui-stack-card-editor` (through
   `hui-vertical-stack-card`'s `getConfigElement()`). It is not a public API; check it after every HA update and
   fall back to YAML editing if it breaks.
-- **Card blur**: `--ha-card-backdrop-filter` was found in the HA frontend `dev` branch on 2026-12-15. Confirm it
-  works on the release in use before relying on it.
+- **Card blur**: `--ha-card-backdrop-filter` is in the HA frontend `dev` branch. Confirm it works on the release
+  in use before relying on it.
 - **rgb variables**: HA derives `--rgb-<name>` only for theme values written as hex. Values written as `rgba()`
   need their `rgb-` triplet set by hand, as a bare `"r, g, b"`.
-
-## Decisions and findings
-
-- **2026-12-15**: Generic cards, Lit + TypeScript, GitHub + HACS, name Tessera with prefix `tessera-`, MIT. (user rule)
-- **2026-12-15**: One theme with light and dark modes in this repo, copied by hand; existing personal themes are
-  only references. (user rule)
-- **2026-12-15**: Native layout (sections view, sections, heading cards); the library adds content cards and a
-  `tessera-heading-badge`, not a container card. (user rule)
-- **2026-12-15**: Own popup card (hash, any cards, auto-open on conditions limitable by user and screen, swipe to
-  close); confirmations use HA's `confirmation:`; action `message:` shows HA's snackbar. (user rule)
-- **2026-12-15**: Dropped: weather, agenda, vacuum, status, todo, WiFi and stat cards (native or installed cards
-  are used). Merged into the button: action tiles, light grid tiles. (user rule)
-- **2026-12-15**: Graph scope is mini-graph-card's options plus `grid_lines`, `bands`, `points: last`,
-  `x_axis_labels`, `color_mode`. (user rule)
-- **2026-12-15**: Rebuild order once released: Main (Dom), then Home, then DeskDeck. (user rule)
 
 ## Where to look first
 
