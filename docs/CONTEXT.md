@@ -28,7 +28,8 @@ releasing is in `README.md`.
 | `dist/tessera.js` | The single bundle HACS installs |
 
 - **Catalogue:** button (optional `progress:`), climate, media (presets `big` and `small`), sensor, number list,
-  segmented selector, graph, popup, alert bar, separator, clock, chips card, badge, heading card. The segmented
+  segmented selector, graph, popup, alert bar, clock, chips card, badge, heading card (which also draws
+  separator lines). The segmented
   selector, the progress bar and the coloured slider also ship as features for HA's tile card.
 - **Not in the library:** layout (views and sections are HA's own; headers come from `tessera-heading-card` or a
   card's own optional header, because HA's heading card editor cannot add custom heading badges), and weather, calendar, vacuum, status-row, todo, WiFi and stat cards (native or
