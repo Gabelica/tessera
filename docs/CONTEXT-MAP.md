@@ -15,6 +15,8 @@ The cards and the badge, one file each: config, style parts, editor form, render
 - `src/cards/climate-card.ts`: The climate card `tessera-climate-card`: header, power row, target setpoint(s), HVAC modes, extra controls and room tiles.
 - `src/cards/heading-card.ts`: The heading card `tessera-heading-card`: section header with buttons, or a separator line.
 - `src/cards/media-card.ts`: The media card `tessera-media-card`: any media player, as the big Dom player or a one-row small player.
+- `src/cards/number-list-card.ts`: The number list card `tessera-number-list-card`: rows of sliders for any value entity, with an optional selector on top.
+- `src/cards/segmented-card.ts`: The segmented card `tessera-segmented-card`: one segmented selector (title and labelled choices) as a card.
 - `src/cards/sensor-card.ts`: The sensor card `tessera-sensor-card`: a room tile with a big value, secondary values and optional extras.
 
 ## shared → `docs/context-map/shared.md`
@@ -32,8 +34,10 @@ Code every card uses: base element, styles, colours, templates, actions, chips, 
 - `src/shared/entity.ts`: Entity helpers: names, formatted states and attributes, relative times, `state_content`.
 - `src/shared/gestures.ts`: The `gestures()` Lit directive that attaches a GestureHandler to an element in a template.
 - `src/shared/history.ts`: Recorder data for cards: an entity's numeric history and today's minimum and maximum from long-term statistics.
+- `src/shared/number.ts`: Number values per domain for the number list: value, range, step, unit, and the action that sets a value.
 - `src/shared/progress.ts`: Progress values for buttons and tiles: one source (brightness, timer, state, attribute, template) as 0 to 100.
 - `src/shared/register.ts`: Registering elements with the browser and with HA's card and badge pickers.
+- `src/shared/segmented.ts`: The segmented selector element `tessera-segmented`: labelled choices on a track, from an entity's options or a manual list.
 - `src/shared/slider.ts`: Slider values per domain: what a button in slider mode shows (0 to 100) and which action sets it.
 - `src/shared/strings.ts`: The library's own English strings with `strings:` overrides and `{placeholder}` values.
 - `src/shared/style.ts`: Per-part styles: the `style:` options, their CSS variables and the resolution order.
@@ -70,6 +74,7 @@ Vitest unit and render tests, with a fake `hass` and stand-ins for HA elements.
 - `test/helpers/stubs.ts`: Plain stand-ins for HA's own elements, which do not exist outside HA.
 - `test/media.test.ts`: Tests for media card.
 - `test/progress.test.ts`: Tests for progress, slider values.
+- `test/segmented.test.ts`: Tests for segmented selector, number list.
 - `test/sensor.test.ts`: Tests for sensor card, chart and history helpers.
 - `test/strings.test.ts`: Tests for strings.
 - `test/style.test.ts`: Tests for style values, host style variables, part resolution order.

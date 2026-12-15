@@ -69,6 +69,25 @@ The cards and the badge, one file each: config, style parts, editor form, render
     - `renderSelects`: The source and sound mode dropdowns.
     - `renderGroup`: The speaker group row: one pill per `group_entities` player, on when it is in the group.
     - `renderProgress`: The progress bar with optional times.
+- **`src/cards/number-list-card.ts`**: The number list card `tessera-number-list-card`: rows of sliders for any value entity, with an optional selector on top.
+  - interface `NumberRowConfig`: One row of the number list.
+  - interface `NumberListCardConfig`: Config of `tessera-number-list-card`.
+  - `NUMBER_LIST_PARTS`: Style parts of the number list.
+  - class `TesseraNumberListCard`: Rows of sliders for any value entity: number helpers, light brightness, cover position, volume, fan speed and climate setpoints (low and high as two rows for heat_cool).
+    - `rows`: The rows, with climate entities in heat_cool split into a low and a high row.
+    - `info`: A row's number with the row's own range, step and unit applied.
+    - `color`: The track colour: the row's, the card's, else the entity's state colour (primary for numbers and climate).
+    - `send`: Sends a row's value; keeps showing it until HA confirms it, at most 4 s.
+    - `onInput`: Slider input: shows the value, and while `live_update` sends it at most every 200 ms.
+    - `onChange`: Slider release: sends the final value.
+    - `stepRow`: One − or + tap: moves the value a step and sends it after 700 ms without another tap.
+    - `format`: A value with as many decimals as the step needs, and the unit.
+    - `renderRow`: One row: label, slider (with − and + when asked) and value.
+- **`src/cards/segmented-card.ts`**: The segmented card `tessera-segmented-card`: one segmented selector (title and labelled choices) as a card.
+  - type `SegmentedCardConfig`: Config of `tessera-segmented-card`: the selector's options plus the common card options.
+  - `SEGMENTED_CARD_PARTS`: Style parts of the segmented card.
+  - `segmentedSchema`: The editor fields of a segmented selector, shared with the number list's `selector:`.
+  - class `TesseraSegmentedCard`: A segmented selector as a card: a title over labelled choices, the active one filled.
 - **`src/cards/sensor-card.ts`**: The sensor card `tessera-sensor-card`: a room tile with a big value, secondary values and optional extras.
   - interface `TrendConfig`: `trend:` options: an arrow from the change over `period` hours.
   - interface `SparklineConfig`: `sparkline:` options: a small line of the last `hours`.
@@ -89,11 +108,14 @@ The cards and the badge, one file each: config, style parts, editor form, render
 | Tag | Kind | Class | Picker name |
 |---|---|---|---|
 | `tessera-chip` | helper | `TesseraChip` |  |
+| `tessera-segmented` | helper | `TesseraSegmented` |  |
 | `tessera-button-card` | card | `TesseraButtonCard` | Tessera button |
 | `tessera-climate-card` | card | `TesseraClimateCard` | Tessera climate |
 | `tessera-chips-card` | card | `TesseraChipsCard` | Tessera chips |
 | `tessera-heading-card` | card | `TesseraHeadingCard` | Tessera heading |
 | `tessera-media-card` | card | `TesseraMediaCard` | Tessera media |
+| `tessera-number-list-card` | card | `TesseraNumberListCard` | Tessera number list |
+| `tessera-segmented-card` | card | `TesseraSegmentedCard` | Tessera segmented selector |
 | `tessera-sensor-card` | card | `TesseraSensorCard` | Tessera sensor |
 | `tessera-badge` | badge | `TesseraBadge` | Tessera badge |
 
@@ -189,6 +211,36 @@ Names accepted under `style:`; each property is also a theme variable `--tessera
 | `volume` | `.volume` | color |
 | `dropdown` | `.dropdown` | background_color, color, border_radius, font_size |
 
+### `NUMBER_LIST_PARTS` (`src/cards/number-list-card.ts`)
+
+| Part | Selector | Properties |
+|---|---|---|
+| `card` | `ha-card` | background_color, blur, border_radius, border_width, border_color, box_shadow |
+| `header_icon` | `.header ha-icon` | color, icon_size |
+| `title` | `.header .title` | color, font_size, font_weight |
+| `row` | `.row` | background_color, border_radius |
+| `label` | `.label` | color, font_size |
+| `icon` | `.label ha-icon` | color, icon_size |
+| `track` | `.slider` | background_color |
+| `fill` | `.slider` | background_color |
+| `thumb` | `.slider` | background_color |
+| `value` | `.value` | color, font_size, font_weight |
+| `step_button` | `.step` | background_color, color, border_radius, icon_size |
+| `segment_track` | `.track` | background_color, border_width, border_color, border_radius |
+| `segment` | `.option` | color, font_size, font_weight, border_radius, icon_size |
+| `segment_active` | `.option.active` | background_color, color |
+| `segment_title` | `.title` | color, font_size, font_weight |
+
+### `SEGMENTED_CARD_PARTS` (`src/cards/segmented-card.ts`)
+
+| Part | Selector | Properties |
+|---|---|---|
+| `card` | `ha-card` | background_color, blur, border_width, border_color, box_shadow, border_radius |
+| `segment_track` | `.track` | background_color, border_width, border_color, border_radius |
+| `segment` | `.option` | color, font_size, font_weight, border_radius, icon_size |
+| `segment_active` | `.option.active` | background_color, color |
+| `segment_title` | `.title` | color, font_size, font_weight |
+
 ### `SENSOR_PARTS` (`src/cards/sensor-card.ts`)
 
 | Part | Selector | Properties |
@@ -211,3 +263,12 @@ Names accepted under `style:`; each property is also a theme variable `--tessera
 | `icon` | `.icon` | color, icon_size |
 | `text` | `.text` | font_size, font_weight |
 | `count` | `.count` | background_color, color, font_size |
+
+### `SEGMENT_PARTS` (`src/shared/segmented.ts`)
+
+| Part | Selector | Properties |
+|---|---|---|
+| `segment_track` | `.track` | background_color, border_width, border_color, border_radius |
+| `segment` | `.option` | color, font_size, font_weight, border_radius, icon_size |
+| `segment_active` | `.option.active` | background_color, color |
+| `segment_title` | `.title` | color, font_size, font_weight |

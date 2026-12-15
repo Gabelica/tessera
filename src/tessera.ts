@@ -5,12 +5,16 @@ import { TesseraClimateCard } from "./cards/climate-card";
 import { TesseraChipsCard } from "./cards/chips-card";
 import { TesseraMediaCard } from "./cards/media-card";
 import { TesseraHeadingCard } from "./cards/heading-card";
+import { TesseraNumberListCard } from "./cards/number-list-card";
+import { TesseraSegmentedCard } from "./cards/segmented-card";
 import { TesseraSensorCard } from "./cards/sensor-card";
 import { TesseraChip } from "./shared/chip";
+import { TesseraSegmented } from "./shared/segmented";
 import { registerBadge, registerCard, registerElement } from "./shared/register";
 import { VERSION } from "./version";
 
 registerElement("tessera-chip", TesseraChip);
+registerElement("tessera-segmented", TesseraSegmented);
 registerCard("tessera-button-card", TesseraButtonCard, {
   name: "Tessera button",
   description: "One entity as a button: compact, large or icon only, with an optional progress bar or slider.",
@@ -30,6 +34,14 @@ registerCard("tessera-heading-card", TesseraHeadingCard, {
 registerCard("tessera-media-card", TesseraMediaCard, {
   name: "Tessera media",
   description: "Any media player: the big player with artwork, progress, controls and volume, or one small row.",
+});
+registerCard("tessera-number-list-card", TesseraNumberListCard, {
+  name: "Tessera number list",
+  description: "Rows of sliders for numbers, brightness, position, volume, fan speed and climate setpoints, with an optional selector on top.",
+});
+registerCard("tessera-segmented-card", TesseraSegmentedCard, {
+  name: "Tessera segmented selector",
+  description: "Labelled choices on a track: an entity's options or modes, or your own buttons.",
 });
 registerCard("tessera-sensor-card", TesseraSensorCard, {
   name: "Tessera sensor",

@@ -94,6 +94,13 @@ Code every card uses: base element, styles, colours, templates, actions, chips, 
   - `fetchTodayMinMax`: Today's minimum and maximum from HA's 5-minute statistics, or undefined when the entity has none (no `state_class`).
   - `valueAt`: The value at a time: the last point at or before it, else the oldest point.
   - `trendDirection`: Trend direction from the value `hours` ago to now; changes smaller than `threshold` count as flat.
+- **`src/shared/number.ts`**: Number values per domain for the number list: value, range, step, unit, and the action that sets a value.
+  - type `Setpoint`: Which setpoint of a climate entity a row drives.
+  - interface `NumberInfo`: A number an entity exposes, with its range and how to set it.
+  - `NUMBER_DOMAINS`: Domains the number list can drive.
+  - `numberInfo`: The number an entity exposes, or undefined for a domain without one.
+  - `snap`: Rounds a value to the step grid inside the range.
+  - `stepDecimals`: How many decimals a step needs (0.5 → 1, 0.25 → 2, 1 → 0).
 - **`src/shared/progress.ts`**: Progress values for buttons and tiles: one source (brightness, timer, state, attribute, template) as 0 to 100.
   - type `ProgressSource`: Where a button's progress value comes from.
   - interface `ProgressConfig`: The `progress:` option of buttons and tiles.
@@ -107,6 +114,18 @@ Code every card uses: base element, styles, colours, templates, actions, chips, 
   - `registerCard`: Defines a card element and lists it in HA's card picker.
   - `registerBadge`: Defines a badge element and lists it in HA's badge picker.
   - `registerElement`: Defines a helper element that is no card (editors, shared components).
+- **`src/shared/segmented.ts`**: The segmented selector element `tessera-segmented`: labelled choices on a track, from an entity's options or a manual list.
+  - interface `SegmentOption`: One manual choice.
+  - interface `SegmentedConfig`: Config of the segmented selector, as its own card and as `selector:` in the number list.
+  - interface `ChoiceSource`: Where an entity's choices come from and which action sets one.
+  - `choiceSource`: The choices of an entity, by domain; undefined for a domain without a list.
+  - `SEGMENT_PARTS`: Style parts of the segmented selector; prefixed so they do not clash with the parts of cards that hold it.
+  - `segmentedEntities`: Entities a segmented config depends on (its entity and those in `active` conditions).
+  - class `TesseraSegmented`: Labelled choices on a track with the active one filled: an entity's options (select, vacuum fan speed, climate modes, media source, fan, water heater and humidifier modes) or a manual list whose items have their own `active` test and `tap_action`.
+    - `segment`: The selector's config, set by the card that holds it.
+    - `setPending`: Marks a choice as pending until HA confirms it.
+    - `valueLabel`: The label of an entity value: `labels`, else HA's translation.
+    - `choices`: The choices to draw: the manual list, or the entity's list after `order` and `exclude`.
 - **`src/shared/slider.ts`**: Slider values per domain: what a button in slider mode shows (0 to 100) and which action sets it.
   - `SLIDER_DOMAINS`: Domains a button can drive in slider mode.
   - `supportsSlider`: Whether an entity can be driven by a slider.
