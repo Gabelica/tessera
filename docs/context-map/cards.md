@@ -4,6 +4,17 @@
 
 The cards and the badge, one file each: config, style parts, editor form, rendering.
 
+- **`src/cards/alert-bar-card.ts`**: The alert bar card `tessera-alert-bar-card`: coloured banners that show while their conditions hold.
+  - interface `AlertConfig`: One alert in the bar.
+  - interface `AlertBarCardConfig`: Config of `tessera-alert-bar-card`.
+  - `ALERT_BAR_PARTS`: Style parts of the alert bar.
+  - `alertColor`: The alert's colour: its own `color`, else its severity's HA colour.
+  - class `TesseraAlertBarCard`: A bar of banners, like the Dom dashboard's glucose and calendar banners.
+    - `rotate`: Moves the carousel to the next alert.
+    - `visible`: Indexes of the alerts whose conditions hold and that were not dismissed.
+    - `dismiss`: Hides an alert until its conditions go false and true again.
+    - `alertActions`: The actions of one alert.
+    - `renderAlert`: One banner.
 - **`src/cards/badge.ts`**: The view badge `tessera-badge`: one chip in the view's badge row.
   - type `BadgeConfig`: A badge is one chip; its chip type is `chip_type` because `type` names the badge itself.
   - class `TesseraBadge`: One chip in the view's badge row, configured like a chip of the chips card.
@@ -173,6 +184,7 @@ The cards and the badge, one file each: config, style parts, editor form, render
 | `tessera-segmented` | helper | `TesseraSegmented` |  |
 | `tessera-button-card` | card | `TesseraButtonCard` | Tessera button |
 | `tessera-climate-card` | card | `TesseraClimateCard` | Tessera climate |
+| `tessera-alert-bar-card` | card | `TesseraAlertBarCard` | Tessera alert bar |
 | `tessera-popup-card-editor` | helper | `TesseraPopupCardEditor` |  |
 | `tessera-popup-card` | card | `TesseraPopupCard` | Tessera popup |
 | `tessera-clock-card` | card | `TesseraClockCard` | Tessera clock |
@@ -188,6 +200,15 @@ The cards and the badge, one file each: config, style parts, editor form, render
 ## Style parts
 
 Names accepted under `style:`; each property is also a theme variable `--tessera-<card>-<part>-<property>`.
+
+### `ALERT_BAR_PARTS` (`src/cards/alert-bar-card.ts`)
+
+| Part | Selector | Properties |
+|---|---|---|
+| `alert` | `.alert` | background_color, border_radius, box_shadow, color |
+| `icon` | `.alert > ha-icon` | color, icon_size |
+| `text` | `.text` | font_size, font_weight |
+| `action` | `.action` | background_color, color, border_radius, font_size |
 
 ### `BUTTON_PARTS` (`src/cards/button-card.ts`)
 

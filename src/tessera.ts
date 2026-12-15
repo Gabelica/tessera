@@ -1,6 +1,7 @@
 // The bundle entry: registers every Tessera card, badge and helper element with HA and logs the version.
 import { TesseraBadge } from "./cards/badge";
 import { TesseraButtonCard } from "./cards/button-card";
+import { TesseraAlertBarCard } from "./cards/alert-bar-card";
 import { TesseraPopupCard, TesseraPopupCardEditor } from "./cards/popup-card";
 import { TesseraClockCard } from "./cards/clock-card";
 import { TesseraClimateCard } from "./cards/climate-card";
@@ -25,6 +26,10 @@ registerCard("tessera-button-card", TesseraButtonCard, {
 registerCard("tessera-climate-card", TesseraClimateCard, {
   name: "Tessera climate",
   description: "A climate entity as a panel: power, target temperature with − and +, modes, extra controls and room tiles.",
+});
+registerCard("tessera-alert-bar-card", TesseraAlertBarCard, {
+  name: "Tessera alert bar",
+  description: "Coloured banners that show while their conditions hold and open a popup or run an action.",
 });
 registerElement("tessera-popup-card-editor", TesseraPopupCardEditor);
 registerCard("tessera-popup-card", TesseraPopupCard, {

@@ -9,6 +9,7 @@ before opening source files. Regenerate after changing code: `npm run map`.
 
 The cards and the badge, one file each: config, style parts, editor form, rendering.
 
+- `src/cards/alert-bar-card.ts`: The alert bar card `tessera-alert-bar-card`: coloured banners that show while their conditions hold.
 - `src/cards/badge.ts`: The view badge `tessera-badge`: one chip in the view's badge row.
 - `src/cards/button-card.ts`: The button card `tessera-button-card`: one entity as a compact, large or icon button, with progress or slider.
 - `src/cards/chips-card.ts`: The chips card `tessera-chips-card`: a wrapping row of chips with an alignment.
@@ -67,6 +68,7 @@ Build-time checks and generators.
 Vitest unit and render tests, with a fake `hass` and stand-ins for HA elements.
 
 - `test/actions.test.ts`: Tests for gestures, running actions.
+- `test/alert-bar.test.ts`: Tests for alert bar card.
 - `test/button.test.ts`: Tests for button card.
 - `test/chips.test.ts`: Tests for chips card, badge, chips card grid size.
 - `test/climate.test.ts`: Tests for climate card.

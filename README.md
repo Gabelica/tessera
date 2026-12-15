@@ -12,6 +12,7 @@ override what it needs.
 
 | Card | Type | What it does |
 |---|---|---|
+| Alert bar | `custom:tessera-alert-bar-card` | Coloured banners that show while their HA conditions hold: icon, text (templates allowed), an action label, any tap, hold or double tap action (such as opening a popup), and an optional dismiss button. Stacked or one at a time; takes no space when no alert shows |
 | Button | `custom:tessera-button-card` | One entity as a compact, large or icon-only button, with an optional progress bar (brightness, timer, value) or a slider, and sub-buttons |
 | Climate | `custom:tessera-climate-card` | A climate entity as a panel: power button or coloured power row, target temperature with − and + (low and high for heat/cool), modes as buttons, icons or a dropdown, fan, swing and preset controls, and room tiles. Presets `panel` and `compact` |
 | Media | `custom:tessera-media-card` | Any media player: header, artwork (or blurred behind the card), title and artist, a progress bar that seeks on tap, transport controls, volume, source, sound mode and speaker grouping. Presets `big` and `small` |
