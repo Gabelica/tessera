@@ -1,3 +1,4 @@
+// Entity helpers: names, formatted states and attributes, relative times, `state_content`.
 import type { HassEntity, HomeAssistant } from "./types";
 
 const ENTITY_ID = /^[a-z_]+\.[a-z0-9_]+$/;

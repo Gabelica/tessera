@@ -1,3 +1,4 @@
+// The chips card `tessera-chips-card`: a wrapping row of chips with an alignment.
 import { css, html, nothing } from "lit";
 import { TesseraElement } from "../shared/base";
 import { CHIP_PARTS, chipEntities, chipVisible, type ChipConfig } from "../shared/chip";
@@ -6,6 +7,7 @@ import { configForm, styleSchema, type ConfigForm } from "../shared/editor";
 import { partStyles, type PartDefinition } from "../shared/style";
 import type { BaseCardConfig } from "../shared/types";
 
+/** Config of `tessera-chips-card`. */
 export interface ChipsCardConfig extends BaseCardConfig {
   chips: ChipConfig[];
   align?: "start" | "center" | "end" | "space-between";

@@ -1,3 +1,4 @@
+// Colours: HA colour names, the HA state colour chain, active states per domain, opacity.
 import type { HassEntity } from "./types";
 
 /** HA's named colours. A name maps to HA's own variable, so the theme decides the actual colour. */

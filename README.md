@@ -6,18 +6,38 @@ Every card takes its entities and options from YAML or the visual editor, follow
 conventions, and gets its look from theme variables, so one theme styles every card and each card can still
 override what it needs.
 
-> **Status:** planning. There is no code yet.
+> **Status:** early development, not released yet.
 
-## Planned cards
+## Cards
 
-Button (with optional progress bar), climate, media player, sensor, number list, segmented selector, graph,
-popup, alert bar, clock, chips, heading (with optional separator line), plus custom badges
-and features for Home Assistant's tile card.
+| Card | Type | What it does |
+|---|---|---|
+| Chips | `custom:tessera-chips-card` | A row of chips: entity states, texts (templates allowed) and icon buttons with a count dot |
+| Heading | `custom:tessera-heading-card` | A section header with icon, title, subtitle, meta text and chip buttons, or a separator line |
+| Badge | `custom:tessera-badge` | One chip in the view's badge row |
+
+Planned: button (with optional progress bar), climate, media player, sensor, number list, segmented selector,
+graph, popup, alert bar and clock, plus features for Home Assistant's tile card.
+
+Every option is in the visual editor. Each card's parts can be styled under `style:` (for example
+`style: { chip: { border_radius: 8 } }`), in the theme as `--tessera-<card>-<part>-<property>`, or with CSS
+in `styles` (Home Assistant templates allowed).
+
+## Development
+
+```bash
+npm install
+npm run check   # type check, lint, tests, theme check, context map check, build
+npm run build   # dist/tessera.js
+```
 
 ## Theme
 
 The repository includes one theme, `themes/tessera.yaml`, with light and dark modes. It also styles Home
-Assistant's own cards, Bubble Card, Mushroom, mini-media-player, mini-graph-card and the weather forecast card.
+Assistant's own cards, Bubble Card, mini-media-player and the weather forecast card.
+
+Copy it to `/config/themes/` (with `frontend: themes: !include_dir_merge_named themes` in `configuration.yaml`),
+reload themes, and pick **Tessera** in your profile.
 
 ## License
 

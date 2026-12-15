@@ -27,7 +27,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run typecheck && npm run lint && npm run test && npm run check:theme
+      - run: npm run typecheck && npm run lint && npm run test && npm run check:theme && npm run check:map
 
       - name: Work out the version
         id: version

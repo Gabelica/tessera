@@ -1,9 +1,12 @@
+// Actions: tap, hold and double tap recognition, and running HA actions with snackbar messages.
 import type { ActionConfig, HomeAssistant } from "./types";
 
+/** The three gestures every card and icon supports. */
 export type ActionKind = "tap" | "hold" | "double_tap";
 
-/** How long a press must last to count as hold, and how long to wait for a second tap. */
+/** How long a press must last to count as hold. */
 export const HOLD_MS = 500;
+/** How long a tap waits for a second tap (only when a double tap action exists). */
 export const DOUBLE_TAP_MS = 250;
 const MOVE_TOLERANCE_PX = 10;
 
@@ -150,6 +153,7 @@ export class GestureHandler {
     if (this.held) e.preventDefault();
   };
 
+  /** Reports a tap now, or after the double tap wait, or a double tap when this is the second one. */
   private tap(): void {
     if (!this.hasDoubleTap()) {
       this.onAction("tap");

@@ -1,3 +1,4 @@
+// The heading card `tessera-heading-card`: section header with buttons, or a separator line.
 import { css, html, nothing, unsafeCSS } from "lit";
 import { TesseraElement } from "../shared/base";
 import { CHIP_PARTS, chipEntities, chipVisible, type ChipConfig } from "../shared/chip";
@@ -9,8 +10,10 @@ import { computeCssColor } from "../shared/colors";
 import { partStyles, partVar, type PartDefinition } from "../shared/style";
 import type { BaseCardConfig } from "../shared/types";
 
+/** Where the separator line is drawn, relative to the title. */
 export type LinePosition = "none" | "after" | "before" | "both";
 
+/** Config of `tessera-heading-card`. */
 export interface HeadingCardConfig extends BaseCardConfig {
   title?: string;
   subtitle?: string;

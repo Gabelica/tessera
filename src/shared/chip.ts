@@ -1,3 +1,4 @@
+// The chip element `tessera-chip` shared by the chips card, the badge and the heading card's buttons.
 import { css, html, nothing, type PropertyValues } from "lit";
 import { ifDefined } from "lit/directives/if-defined.js";
 import { hasAction } from "./actions";
@@ -10,6 +11,7 @@ import { partStyles, type PartDefinition } from "./style";
 import type { ActionConfig, BaseCardConfig, Condition, HomeAssistant } from "./types";
 import { isTemplate } from "./templates";
 
+/** The three kinds of chip. */
 export type ChipType = "entity" | "template" | "button";
 
 /** A colour that applies while its conditions hold (`color_conditions`). */
@@ -212,6 +214,7 @@ export class TesseraChip extends TesseraElement<ChipConfig & { type: string }> {
     return entity ? stateColor(entity) : undefined;
   }
 
+  /** The number for the count dot: the count entity's state or the rendered template, 0 when not a number. */
   private count(): number {
     const source = this.config!.count;
     if (!source) return 0;

@@ -1,3 +1,4 @@
+// Mounting cards in tests and waiting for nested renders.
 import "./stubs";
 import "../../src/tessera";
 import type { HomeAssistant } from "../../src/shared/types";

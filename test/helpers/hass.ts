@@ -1,9 +1,11 @@
+// A fake `hass` and websocket connection for tests.
 import type { HassConnection, HassEntity, HomeAssistant } from "../../src/shared/types";
 
 /** A fake websocket connection that records template subscriptions and lets tests push results. */
 export class FakeConnection implements HassConnection {
   subscriptions: { message: Record<string, unknown>; callback: (m: any) => void; closed: boolean }[] = [];
 
+  /** Records a subscription; the returned function closes it. */
   async subscribeMessage<T>(callback: (message: T) => void, message: Record<string, unknown>) {
     const sub = { message, callback: callback as (m: any) => void, closed: false };
     this.subscriptions.push(sub);
@@ -17,6 +19,7 @@ export class FakeConnection implements HassConnection {
     for (const s of this.subscriptions) if (!s.closed && s.message.template === template) s.callback({ result });
   }
 
+  /** Subscriptions not closed yet. */
   open() {
     return this.subscriptions.filter((s) => !s.closed);
   }

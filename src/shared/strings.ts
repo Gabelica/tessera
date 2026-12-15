@@ -1,3 +1,4 @@
+// The library's own English strings with `strings:` overrides and `{placeholder}` values.
 /**
  * Fills `{placeholder}` values into a string. Placeholders without a value are left as they are, so a user's
  * override with a typo shows the mistake instead of hiding text.

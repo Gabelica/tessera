@@ -1,3 +1,4 @@
+// Per-part styles: the `style:` options, their CSS variables and the resolution order.
 import { unsafeCSS, type CSSResult } from "lit";
 import { computeCssColor } from "./colors";
 import type { PartStyle } from "./types";
@@ -17,6 +18,7 @@ export const STYLE_PROPS = {
   font_weight: "font-weight",
 } as const satisfies Record<keyof PartStyle, string>;
 
+/** A style option name, as written under a part in `style:`. */
 export type StyleProp = keyof typeof STYLE_PROPS;
 
 /**

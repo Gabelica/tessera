@@ -1,3 +1,4 @@
+// The view badge `tessera-badge`: one chip in the view's badge row.
 import { css, html, nothing } from "lit";
 import { TesseraElement } from "../shared/base";
 import { CHIP_PARTS, chipEntities, chipVisible, type ChipConfig } from "../shared/chip";

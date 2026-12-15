@@ -1,3 +1,4 @@
+// HA template rendering through shared `render_template` subscriptions.
 import type { ReactiveController, ReactiveControllerHost } from "lit";
 import type { HassConnection, HomeAssistant } from "./types";
 
@@ -120,6 +121,7 @@ export class TemplateController implements ReactiveController {
     this.releaseAll();
   }
 
+  /** Ends every subscription this card holds. */
   private releaseAll(): void {
     for (const k of this.active.values()) release(k, this.listener);
     this.active.clear();

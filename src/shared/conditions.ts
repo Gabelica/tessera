@@ -1,3 +1,4 @@
+// HA card conditions (state, numeric_state, screen, user, and, or, not) evaluated in the card.
 import type { Condition, HomeAssistant } from "./types";
 
 const asList = (v: string | string[] | undefined): string[] | undefined => (v === undefined ? undefined : Array.isArray(v) ? v : [v]);

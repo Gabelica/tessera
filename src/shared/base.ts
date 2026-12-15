@@ -1,3 +1,4 @@
+// The base element `TesseraElement` every card and badge extends.
 import { LitElement, html, nothing, type PropertyValues, type TemplateResult } from "lit";
 import { property, state } from "lit/decorators.js";
 import { hasAction, runAction, type ActionKind, type ActionSet } from "./actions";

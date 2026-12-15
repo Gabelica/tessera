@@ -12,7 +12,9 @@
     "lint": "eslint src test scripts",
     "test": "vitest run",
     "check:theme": "node scripts/check-theme.mjs",
-    "check": "npm run typecheck && npm run lint && npm run test && npm run check:theme && npm run build"
+    "check": "npm run typecheck && npm run lint && npm run test && npm run check:theme && npm run check:map && npm run build",
+    "map": "node scripts/context-map.mjs",
+    "check:map": "node scripts/context-map.mjs --check"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

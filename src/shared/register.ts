@@ -1,3 +1,4 @@
+// Registering elements with the browser and with HA's card and badge pickers.
 /** What HA's card and badge pickers show for a Tessera element. */
 export interface PickerEntry {
   name: string;

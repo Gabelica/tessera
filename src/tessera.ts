@@ -1,3 +1,4 @@
+// The bundle entry: registers every Tessera card, badge and helper element with HA and logs the version.
 import { TesseraBadge } from "./cards/badge";
 import { TesseraChipsCard } from "./cards/chips-card";
 import { TesseraHeadingCard } from "./cards/heading-card";

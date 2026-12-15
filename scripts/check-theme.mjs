@@ -1,7 +1,8 @@
-// Checks themes/tessera.yaml against the code and against the HA frontend release Tessera targets:
-// 1. every variable the theme sets exists in that HA frontend, is an rgb- variant of one, is a known
-//    adapter variable of another card, or is one of Tessera's own;
-// 2. every --tessera-* variable the source reads by its full name is set by the theme.
+// Checks themes/tessera.yaml against the code and against the HA frontend release Tessera targets.
+// It fails when
+// 1. a variable the theme sets is not used by that HA frontend, is no rgb- variant of one, is no known
+//    adapter variable of another card, and is not one of Tessera's own;
+// 2. a --tessera-* variable the source reads by its full name is not set by the theme.
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { parse } from "yaml";

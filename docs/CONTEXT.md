@@ -2,9 +2,8 @@
 
 Loaded at the start of every session (`CLAUDE.md` imports this file). This file holds what the code doesn't make
 obvious: what the project is, the rules, how to work, decisions and gotchas. **What is where** (every card,
-shared module, editor schema and theme variable) will be in `docs/CONTEXT-MAP.md`, generated from the code. The
-generator is written together with the first code (the shared base); until then there is no map. Installing and
-releasing is in `README.md`.
+shared module, style part and npm script) is in `docs/CONTEXT-MAP.md` and `docs/context-map/`, generated from the
+code by `npm run map`. Installing and releasing is in `README.md`.
 
 ## The project
 
@@ -13,18 +12,20 @@ releasing is in `README.md`.
   options from config or the visual editor, and takes its look from theme variables. It replaces the maintainer's
   single hard-coded dashboard card and two standalone cards (`clock-card`, `progress-button`), and is published
   for anyone through HACS.
-- **Status: planning.** The plan is not final. It lives in the maintainer's Obsidian vault, folder
-  `HomeAssistant/CustomComponentLibrary/`: `CustomComponentLibrary.md` (overview, decisions, tasks),
-  `Card options.md` (options every card and each special card must have) and `Theme set.md` (theme research and
-  structure). Read those before any work; they are the spec until it moves into this repo.
-- **Planned layout** (nothing of it exists yet):
+- **Status: in development.** The spec lives in the maintainer's Obsidian vault, folder
+  `HomeAssistant/CustomComponentLibrary/`: `CustomComponentLibrary.md` (overview, tasks), `Card options.md`
+  (options of every card), `Theme set.md` (theme research) and `Implementation design.md` (shared base, tokens,
+  tests). Read the card's section there before building a card.
+- **Layout:**
 
 | Path | Role |
 |---|---|
 | `src/cards/` | One file per card (`tessera-<name>-card`), plus the badge (`tessera-badge`) and tile card features |
 | `src/shared/` | Base class, action handling, theme tokens, style resolution, template rendering, formatting, chart drawing, chip and segmented components shared by several cards |
 | `themes/tessera.yaml` | The one Tessera theme, `modes: light` and `dark` |
-| `dev/` | Preview page with a mocked `hass`; also built into the public demo page |
+| `scripts/` | Theme check, context map generator, HA variable list (`ha-variables.txt`) |
+| `test/` | Vitest unit and render tests (happy-dom, fake `hass`, stand-ins for HA elements) |
+| `dev/` | Preview page with a mocked `hass`; also built into the public demo page (not built yet) |
 | `dist/tessera.js` | The single bundle HACS installs |
 
 - **Catalogue:** button (optional `progress:`), climate, media (presets `big` and `small`), sensor, number list,
@@ -45,12 +46,14 @@ releasing is in `README.md`.
 
 ## Rules
 
-1. **Every visual property resolves in this order: card config, card-specific theme variable
-   (`--tessera-<card>-<part>-<property>`), library-wide theme variable (`--tessera-<property>`), HA token, built-in
-   fallback.** The theme carries the customization; config is for exceptions. A card must look right with no
-   Tessera theme installed.
-2. **Every `--tessera-*` variable a card reads is defined in `themes/tessera.yaml` and documented.** The build
-   checks it, so the theme and the cards cannot drift apart.
+1. **Every visual property resolves in this order: card config (`style:`, set on the host as
+   `--tsr-<part>-<property>`), card-specific theme variable (`--tessera-<card>-<part>-<property>`), HA variable,
+   built-in fallback.** Build it with the card's parts table and `partStyles()` / `partVar()` in
+   `src/shared/style.ts`, never by hand. A card must look right with no Tessera theme installed.
+2. **Use HA's own variables; a new Tessera-wide theme variable needs a reason HA has nothing for it.** There are
+   two (`tessera-tint-strength`, `tessera-glow`). Per-part `--tessera-<card>-*` variables are optional theme
+   overrides and are not set in the theme. `npm run check:theme` fails on a theme variable HA does not use and on a
+   `--tessera-*` name written out in `src/` that the theme does not set.
 3. **Templates are HA (Jinja) templates only, rendered by HA through `render_template`.** Never evaluate
    JavaScript from config, in `styles` or anywhere else.
 4. **No personal data in this repo.** The repo is public: no real entity IDs from the maintainer's home, host
@@ -61,11 +64,20 @@ releasing is in `README.md`.
 6. **Every option is in the visual editor**, including per-part `style:` blocks, `styles`, templates and
    `strings:`. A YAML-only option is a bug.
 7. **No card-mod, no bundled fonts, no background images** in the library or the theme.
-8. **`docs/CONTEXT-MAP.md` is generated** (once it exists). Never edit it by hand.
+8. **`docs/CONTEXT-MAP.md` and `docs/context-map/` are generated.** Never edit them by hand. Every source file
+   starts with a `//` line saying what it is, and every export and method has a doc comment; the generator fails
+   otherwise.
 
 ## How to work
 
-- **Before committing**: nothing to run yet. The test, lint and map commands are added here with the toolchain.
+- **Before committing**: `npm run map`, then `npm run check` (type check, lint, tests, theme check, map check,
+  build). CI runs the same on every pull request.
+- **New card**: a file in `src/cards/` extending `TesseraElement` (`src/shared/base.ts`), with an exported
+  `<NAME>_PARTS` table, `getConfigForm()` built from `src/shared/editor.ts`, `getStubConfig()`,
+  `getGridOptions()`; register it in `src/tessera.ts`; render tests in `test/` (`mount()` from
+  `test/helpers/render.ts`), including one that every option is in the editor schema.
+- **HA update**: refresh `scripts/ha-variables.txt` with `node scripts/extract-ha-variables.mjs <frontend checkout>
+  <release>` from the matching `home-assistant/frontend` tag, and raise `hacs.json` `homeassistant`.
 - **Design**: cards that exist today on the maintainer's Dom or Home dashboards are matched to screenshots of
   those; new cards (badges, chips, heading card, alert bar, segmented selector, sensor extras, graph additions)
   get a mockup approved before code.
@@ -96,8 +108,11 @@ releasing is in `README.md`.
 - **Popup editor**: the popup's `cards:` editor reuses HA's internal `hui-stack-card-editor` (through
   `hui-vertical-stack-card`'s `getConfigElement()`). It is not a public API; check it after every HA update and
   fall back to YAML editing if it breaks.
-- **Card blur**: `--ha-card-backdrop-filter` is in the HA frontend `dev` branch. Confirm it works on the release
-  in use before relying on it.
+- **Badge type**: a badge's `type` is `custom:tessera-badge`, so its chip type is written `chip_type`. In chip
+  lists (`chips:`, `buttons:`) it is `type`.
+- **Nested elements and `styles`**: CSS in a card's `styles` reaches only that card's shadow root. Chips are their
+  own elements: style them through the `chip*` parts under `style:` (inherited as variables) or each chip's own
+  `styles`.
 - **rgb variables**: HA derives `--rgb-<name>` only for theme values written as hex. Values written as `rgba()`
   need their `rgb-` triplet set by hand, as a bare `"r, g, b"`.
 
@@ -106,5 +121,8 @@ releasing is in `README.md`.
 | Task | Start in |
 |---|---|
 | What a card must do | Vault `HomeAssistant/CustomComponentLibrary/Card options.md` |
+| A new card | `src/cards/chips-card.ts` (smallest full example), `src/shared/base.ts`, `src/shared/editor.ts` |
+| Colours, parts, theme variables | `src/shared/style.ts`, `src/shared/colors.ts`, `themes/tessera.yaml` |
+| Actions and gestures | `src/shared/actions.ts`, `src/shared/gestures.ts` |
 | Theme structure and variables | Vault `HomeAssistant/CustomComponentLibrary/Theme set.md` |
 | Decisions and task order | Vault `HomeAssistant/CustomComponentLibrary/CustomComponentLibrary.md` |

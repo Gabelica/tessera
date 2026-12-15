@@ -1,3 +1,4 @@
+// Builders for the visual editor (`getConfigForm()` schemas) shared by every card.
 import type { PartDefinition, StyleProp } from "./style";
 
 /**
@@ -70,6 +71,7 @@ const HELPERS: Record<string, string> = {
   color: "An HA colour name or any CSS colour. Default: the entity's state colour.",
 };
 
+/** Helper text under a field, for the fields that need one. */
 export function computeHelper(schema: Schema): string | undefined {
   return HELPERS[String(schema.name ?? "")];
 }

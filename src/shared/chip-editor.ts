@@ -1,3 +1,4 @@
+// Editor schema for chips, as a list (chips card, heading buttons) or one flat form (badge).
 import { actionFields, type Schema } from "./editor";
 
 const TYPE_OPTIONS = [

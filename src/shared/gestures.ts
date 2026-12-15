@@ -1,3 +1,4 @@
+// The `gestures()` Lit directive that attaches a GestureHandler to an element in a template.
 import { nothing } from "lit";
 import { Directive, directive, type ElementPart, type PartInfo, PartType } from "lit/directive.js";
 import { GestureHandler, type ActionKind } from "./actions";
