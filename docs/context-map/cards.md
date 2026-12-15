@@ -7,6 +7,12 @@ The cards and the badge, one file each: config, style parts, editor form, render
 - **`src/cards/badge.ts`**: The view badge `tessera-badge`: one chip in the view's badge row.
   - type `BadgeConfig`: A badge is one chip; its chip type is `chip_type` because `type` names the badge itself.
   - class `TesseraBadge`: One chip in the view's badge row, configured like a chip of the chips card.
+- **`src/cards/button-card.ts`**: The button card `tessera-button-card`: one entity as a compact, large or icon button, with progress or slider.
+  - interface `ButtonCardConfig`: Config of `tessera-button-card`.
+  - `BUTTON_PARTS`: Style parts of the button card.
+  - class `TesseraButtonCard`: One entity as a button: tap to toggle or run, hold for more-info, with an optional progress bar or slider.
+    - `syncTick`: Starts or stops the one-second redraw that a running timer needs.
+    - `stateText`: The text of the state line: `state_content` when set, else the domain default.
 - **`src/cards/chips-card.ts`**: The chips card `tessera-chips-card`: a wrapping row of chips with an alignment.
   - interface `ChipsCardConfig`: Config of `tessera-chips-card`.
   - `CHIPS_CARD_PARTS`: Parts of the chips card itself; the chip parts apply to every chip in it.
@@ -22,6 +28,7 @@ The cards and the badge, one file each: config, style parts, editor form, render
 | Tag | Kind | Class | Picker name |
 |---|---|---|---|
 | `tessera-chip` | helper | `TesseraChip` |  |
+| `tessera-button-card` | card | `TesseraButtonCard` | Tessera button |
 | `tessera-chips-card` | card | `TesseraChipsCard` | Tessera chips |
 | `tessera-heading-card` | card | `TesseraHeadingCard` | Tessera heading |
 | `tessera-badge` | badge | `TesseraBadge` | Tessera badge |
@@ -29,6 +36,28 @@ The cards and the badge, one file each: config, style parts, editor form, render
 ## Style parts
 
 Names accepted under `style:`; each property is also a theme variable `--tessera-<card>-<part>-<property>`.
+
+### `BUTTON_PARTS` (`src/cards/button-card.ts`)
+
+| Part | Selector | Properties |
+|---|---|---|
+| `card` | `ha-card` | background_color, blur, border_radius, border_width, border_color, box_shadow |
+| `card_active` | `ha-card.active` | background_color, background_opacity, border_color |
+| `icon_background` | `.icon-wrap` | background_color, border_radius |
+| `icon` | `.icon` | color, icon_size |
+| `icon_active` | `ha-card.active .icon-wrap` | background_color, color, box_shadow |
+| `name` | `.name` | color, font_size, font_weight |
+| `state` | `.state` | color, font_size |
+| `subtitle` | `.subtitle` | color, font_size |
+| `progress` | `.progress-bar` | background_color |
+| `progress_track` | `.progress-track` | background_color |
+| `slider_fill` | `.slider-fill` | background_color, background_opacity |
+| `badge` | `.badge` | background_color, color, font_size |
+| `chip` | `.chip` | background_color, blur, border_radius, border_width, border_color, box_shadow, color |
+| `chip_active` | `.chip.active` | background_color, background_opacity, border_color |
+| `icon` | `.icon` | color, icon_size |
+| `text` | `.text` | font_size, font_weight |
+| `count` | `.count` | background_color, color, font_size |
 
 ### `CHIPS_CARD_PARTS` (`src/cards/chips-card.ts`)
 

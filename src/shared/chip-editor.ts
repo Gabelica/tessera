@@ -24,6 +24,7 @@ export function chipFields(): Record<string, { selector: Schema; label?: string;
       label: "Shape",
       selector: { select: { mode: "dropdown", options: [{ value: "pill", label: "Pill" }, { value: "square", label: "Square" }] } },
     },
+    show_background: { label: "Show background", selector: { boolean: {} } },
     color: { label: "Colour", selector: { ui_color: { include_state: true, include_none: true } } },
     color_conditions: {
       label: "Colour when",

@@ -81,11 +81,24 @@ Code every card uses: base element, styles, colours, templates, actions, chips, 
 - **`src/shared/gestures.ts`**: The `gestures()` Lit directive that attaches a GestureHandler to an element in a template.
   - interface `GestureOptions`: What the `gestures()` directive needs: what to run, and whether to wait for a double tap.
   - `gestures`: Gives an element in a card's template tap, hold and double tap handling: `<div ${gestures({...})}>`.
+- **`src/shared/progress.ts`**: Progress values for buttons and tiles: one source (brightness, timer, state, attribute, template) as 0 to 100.
+  - type `ProgressSource`: Where a button's progress value comes from.
+  - interface `ProgressConfig`: The `progress:` option of buttons and tiles.
+  - interface `ProgressValue`: A progress value ready to draw: `percent` 0 to 100, `text` for the state line.
+  - `parseDuration`: Parses HA's duration text ("0:05:00", "1:02:03.5") into seconds.
+  - `formatDuration`: Formats seconds as "m:ss" or "h:mm:ss".
+  - `timerRemaining`: Seconds left on a timer entity: from `finishes_at` while active, from `remaining` while paused.
+  - `computeProgress`: The progress value of a button, or undefined when there is nothing to show (source none, entity missing, light off, timer idle).
 - **`src/shared/register.ts`**: Registering elements with the browser and with HA's card and badge pickers.
   - interface `PickerEntry`: What HA's card and badge pickers show for a Tessera element.
   - `registerCard`: Defines a card element and lists it in HA's card picker.
   - `registerBadge`: Defines a badge element and lists it in HA's badge picker.
   - `registerElement`: Defines a helper element that is no card (editors, shared components).
+- **`src/shared/slider.ts`**: Slider values per domain: what a button in slider mode shows (0 to 100) and which action sets it.
+  - `SLIDER_DOMAINS`: Domains a button can drive in slider mode.
+  - `supportsSlider`: Whether an entity can be driven by a slider.
+  - `sliderValue`: The entity's current slider value, 0 to 100.
+  - `sliderCall`: The action call that sets the entity to `percent` (0 to 100).
 - **`src/shared/strings.ts`**: The library's own English strings with `strings:` overrides and `{placeholder}` values.
   - `format`: Fills `{placeholder}` values into a string.
   - `localize`: Looks up one of the library's own strings: the card's `strings:` override first, then the English default.

@@ -10,6 +10,7 @@ before opening source files. Regenerate after changing code: `npm run map`.
 The cards and the badge, one file each: config, style parts, editor form, rendering.
 
 - `src/cards/badge.ts`: The view badge `tessera-badge`: one chip in the view's badge row.
+- `src/cards/button-card.ts`: The button card `tessera-button-card`: one entity as a compact, large or icon button, with progress or slider.
 - `src/cards/chips-card.ts`: The chips card `tessera-chips-card`: a wrapping row of chips with an alignment.
 - `src/cards/heading-card.ts`: The heading card `tessera-heading-card`: section header with buttons, or a separator line.
 
@@ -26,7 +27,9 @@ Code every card uses: base element, styles, colours, templates, actions, chips, 
 - `src/shared/editor.ts`: Builders for the visual editor (`getConfigForm()` schemas) shared by every card.
 - `src/shared/entity.ts`: Entity helpers: names, formatted states and attributes, relative times, `state_content`.
 - `src/shared/gestures.ts`: The `gestures()` Lit directive that attaches a GestureHandler to an element in a template.
+- `src/shared/progress.ts`: Progress values for buttons and tiles: one source (brightness, timer, state, attribute, template) as 0 to 100.
 - `src/shared/register.ts`: Registering elements with the browser and with HA's card and badge pickers.
+- `src/shared/slider.ts`: Slider values per domain: what a button in slider mode shows (0 to 100) and which action sets it.
 - `src/shared/strings.ts`: The library's own English strings with `strings:` overrides and `{placeholder}` values.
 - `src/shared/style.ts`: Per-part styles: the `style:` options, their CSS variables and the resolution order.
 - `src/shared/templates.ts`: HA template rendering through shared `render_template` subscriptions.
@@ -52,12 +55,14 @@ Build-time checks and generators.
 Vitest unit and render tests, with a fake `hass` and stand-ins for HA elements.
 
 - `test/actions.test.ts`: Tests for gestures, running actions.
+- `test/button.test.ts`: Tests for button card.
 - `test/chips.test.ts`: Tests for chips card, badge, chips card grid size.
 - `test/colors.test.ts`: Tests for state colours, colour helpers.
 - `test/heading.test.ts`: Tests for heading card.
 - `test/helpers/hass.ts`: A fake `hass` and websocket connection for tests.
 - `test/helpers/render.ts`: Mounting cards in tests and waiting for nested renders.
 - `test/helpers/stubs.ts`: Plain stand-ins for HA's own elements, which do not exist outside HA.
+- `test/progress.test.ts`: Tests for progress, slider values.
 - `test/strings.test.ts`: Tests for strings.
 - `test/style.test.ts`: Tests for style values, host style variables, part resolution order.
 - `test/templates.test.ts`: Tests for templates.

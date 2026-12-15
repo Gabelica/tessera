@@ -28,6 +28,8 @@ export interface ChipConfig extends Omit<BaseCardConfig, "type"> {
   /** `button` chips: an entity whose numeric state is the count, or a template. Hidden at 0. */
   count?: string;
   shape?: "pill" | "square";
+  /** Draw the chip's surface (default) or only its icon and text, as on sub-buttons. */
+  show_background?: boolean;
   color_conditions?: ColorCondition[];
 }
 
@@ -136,6 +138,12 @@ export class TesseraChip extends TesseraElement<ChipConfig & { type: string }> {
         padding: 0;
         justify-content: center;
         width: var(--ha-badge-size, 36px);
+      }
+      .chip.plain:not(.active) {
+        background: transparent;
+        border-color: transparent;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
       }
       .chip.static {
         cursor: default;
@@ -251,7 +259,7 @@ export class TesseraChip extends TesseraElement<ChipConfig & { type: string }> {
 
     return html`${this.renderUserStyles()}
       <div
-        class="chip ${shape} ${active ? "active" : ""} ${interactive ? "" : "static"} ${entity && isUnavailable(entity) ? "unavailable" : ""}"
+        class="chip ${shape} ${c.show_background === false ? "plain" : ""} ${active ? "active" : ""} ${interactive ? "" : "static"} ${entity && isUnavailable(entity) ? "unavailable" : ""}"
         role=${interactive ? "button" : "group"}
         tabindex=${ifDefined(interactive ? "0" : undefined)}
         aria-label=${label || nothing}

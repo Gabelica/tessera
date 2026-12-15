@@ -7,6 +7,8 @@ Vitest unit and render tests, with a fake `hass` and stand-ins for HA elements.
 - **`test/actions.test.ts`**: Tests for gestures, running actions.
   - `describe("gestures")`: taps at once when there is no double tap action; reports hold after the hold time and no tap on release; waits for a second tap only when a double tap action exists; cancels when the pointer moves away (a scroll, a drag); keeps an isolated icon's events from reaching the card
   - `describe("running actions")`: hands the action to HA with hass-action; does nothing for none; calls a perform-action with a message itself and shows the message after; skips the message when HA asks for confirmation
+- **`test/button.test.ts`**: Tests for button card.
+  - `describe("button card")`: shows a lit light like a Dom light tile: name, brightness, tint and brightness bar; toggles on tap and opens more-info on hold by default; runs scripts and presses buttons on tap; dims an unavailable entity and opens more-info on tap; gives the icon its own actions without triggering the card; reads the old progress-button options; sets a light's brightness by dragging in slider mode, without toggling it; shows a count badge on the icon layout and hides it at 0; keeps sub-button taps away from the card; offers every option in the visual editor
 - **`test/chips.test.ts`**: Tests for chips card, badge, chips card grid size.
   - `describe("chips card")`: renders an entity chip with its state and the HA state colour; draws a button chip as a square with a count dot that hides at 0; takes the colour of the first matching colour condition and marks the chip active; hides chips whose visibility conditions fail; sends the chip's tap action to HA; applies the card's style: as host variables; offers every option in the visual editor
   - `describe("badge")`: renders one chip, with chip_type picking the type
@@ -28,6 +30,9 @@ Vitest unit and render tests, with a fake `hass` and stand-ins for HA elements.
   - `settle`: Waits until the element and every Tessera element inside it have rendered.
   - `root`: The shadow root of an element, typed loosely for queries.
 - **`test/helpers/stubs.ts`**: Plain stand-ins for HA's own elements, which do not exist outside HA.
+- **`test/progress.test.ts`**: Tests for progress, slider values.
+  - `describe("progress")`: shows a light's brightness only while it is on; empties a running timer as time runs out and ticks; reads a paused timer's remaining time and hides an idle one; scales a numeric state or attribute between min and max; waits for a template to render before showing anything; parses and formats durations
+  - `describe("slider values")`: maps each domain to 0 to 100 and back to the right action; scales number entities to their range and step
 - **`test/strings.test.ts`**: Tests for strings.
   - `describe("strings")`: fills placeholders and leaves unknown ones visible; prefers the card's override over the default
 - **`test/style.test.ts`**: Tests for style values, host style variables, part resolution order.
