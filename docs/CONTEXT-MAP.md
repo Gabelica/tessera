@@ -13,6 +13,7 @@ The cards and the badge, one file each: config, style parts, editor form, render
 - `src/cards/button-card.ts`: The button card `tessera-button-card`: one entity as a compact, large or icon button, with progress or slider.
 - `src/cards/chips-card.ts`: The chips card `tessera-chips-card`: a wrapping row of chips with an alignment.
 - `src/cards/climate-card.ts`: The climate card `tessera-climate-card`: header, power row, target setpoint(s), HVAC modes, extra controls and room tiles.
+- `src/cards/clock-card.ts`: The clock card `tessera-clock-card`: digital time with a seconds ring, the date and the weekday.
 - `src/cards/graph-card.ts`: The graph card `tessera-graph-card`: history of one or more entities as a line or bar chart, with header, bands and grid lines.
 - `src/cards/heading-card.ts`: The heading card `tessera-heading-card`: section header with buttons, or a separator line.
 - `src/cards/media-card.ts`: The media card `tessera-media-card`: any media player, as the big Dom player or a one-row small player.
@@ -68,6 +69,7 @@ Vitest unit and render tests, with a fake `hass` and stand-ins for HA elements.
 - `test/button.test.ts`: Tests for button card.
 - `test/chips.test.ts`: Tests for chips card, badge, chips card grid size.
 - `test/climate.test.ts`: Tests for climate card.
+- `test/clock.test.ts`: Tests for clock card.
 - `test/colors.test.ts`: Tests for state colours, colour helpers.
 - `test/graph.test.ts`: Tests for graph card.
 - `test/heading.test.ts`: Tests for heading card.

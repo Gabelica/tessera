@@ -48,6 +48,14 @@ The cards and the badge, one file each: config, style parts, editor form, render
     - `renderModes`: The HVAC modes as buttons with names, as icons, or as a dropdown.
     - `renderExtras`: Fan, swing and preset controls, each as a dropdown or a row of buttons.
     - `renderSensors`: The room tiles, drawn by the sensor card in a two-column grid.
+- **`src/cards/clock-card.ts`**: The clock card `tessera-clock-card`: digital time with a seconds ring, the date and the weekday.
+  - interface `ClockCardConfig`: Config of `tessera-clock-card`.
+  - `CLOCK_PARTS`: Style parts of the clock card.
+  - `formatClock`: The time as hours and minutes, with AM/PM for the 12-hour clock.
+  - `formatClockDate`: The date: two-digit day and month in the user's language (`locale`), or fixed `dd_mm` / `mm_dd`.
+  - class `TesseraClockCard`: A digital clock: hours and minutes with a ring that fills over each minute, the date, and the weekday above, below or in front of the date.
+    - `schedule`: Ticks on every whole second.
+    - `twelveHour`: Whether to use the 12-hour clock: the card's setting, else the user's HA profile, else the language.
 - **`src/cards/graph-card.ts`**: The graph card `tessera-graph-card`: history of one or more entities as a line or bar chart, with header, bands and grid lines.
   - interface `GraphEntityConfig`: One series.
   - interface `BandConfig`: A shaded range, for example a target range.
@@ -135,6 +143,7 @@ The cards and the badge, one file each: config, style parts, editor form, render
 | `tessera-segmented` | helper | `TesseraSegmented` |  |
 | `tessera-button-card` | card | `TesseraButtonCard` | Tessera button |
 | `tessera-climate-card` | card | `TesseraClimateCard` | Tessera climate |
+| `tessera-clock-card` | card | `TesseraClockCard` | Tessera clock |
 | `tessera-chips-card` | card | `TesseraChipsCard` | Tessera chips |
 | `tessera-graph-card` | card | `TesseraGraphCard` | Tessera graph |
 | `tessera-heading-card` | card | `TesseraHeadingCard` | Tessera heading |
@@ -199,6 +208,17 @@ Names accepted under `style:`; each property is also a theme variable `--tessera
 | `mode` | `.mode` | background_color, border_width, border_color, border_radius, color, font_size, font_weight |
 | `mode_active` | `.mode.active` | background_color, border_color, color |
 | `dropdown` | `.dropdown` | background_color, color, border_radius, font_size |
+
+### `CLOCK_PARTS` (`src/cards/clock-card.ts`)
+
+| Part | Selector | Properties |
+|---|---|---|
+| `card` | `ha-card` | background_color, blur, border_width, border_color, box_shadow, border_radius |
+| `ring` | `.ring` | color |
+| `ring_track` | `.track` | color |
+| `time` | `.time` | color, font_weight |
+| `date` | `.date` | color |
+| `day` | `.day` | color |
 
 ### `GRAPH_PARTS` (`src/cards/graph-card.ts`)
 

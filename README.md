@@ -19,6 +19,7 @@ override what it needs.
 | Segmented selector | `custom:tessera-segmented-card` | Labelled choices on a track: an entity's options or modes (select, vacuum fan speed, climate, media source, fan, water heater, humidifier) or your own buttons |
 | Sensor | `custom:tessera-sensor-card` | A sensor tile: big value, secondary values, and an optional trend arrow, sparkline, today's minimum and maximum and colour by value |
 | Chips | `custom:tessera-chips-card` | A row of chips: entity states, texts (templates allowed) and icon buttons with a count dot |
+| Clock | `custom:tessera-clock-card` | A digital clock with a seconds ring, the date and the weekday (above, below or before the date). Takes the options of `clock-card` unchanged |
 | Graph | `custom:tessera-graph-card` | History of one or more entities as a line or bar chart: mini-graph-card's options plus shaded bands, dotted grid lines, a dot on the last value, start and end labels, colour by current value, a big current value and a status tag |
 | Heading | `custom:tessera-heading-card` | A section header with icon, title, subtitle, meta text and chip buttons, or a separator line |
 | Badge | `custom:tessera-badge` | One chip in the view's badge row |

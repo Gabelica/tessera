@@ -1,6 +1,7 @@
 // The bundle entry: registers every Tessera card, badge and helper element with HA and logs the version.
 import { TesseraBadge } from "./cards/badge";
 import { TesseraButtonCard } from "./cards/button-card";
+import { TesseraClockCard } from "./cards/clock-card";
 import { TesseraClimateCard } from "./cards/climate-card";
 import { TesseraChipsCard } from "./cards/chips-card";
 import { TesseraMediaCard } from "./cards/media-card";
@@ -23,6 +24,10 @@ registerCard("tessera-button-card", TesseraButtonCard, {
 registerCard("tessera-climate-card", TesseraClimateCard, {
   name: "Tessera climate",
   description: "A climate entity as a panel: power, target temperature with − and +, modes, extra controls and room tiles.",
+});
+registerCard("tessera-clock-card", TesseraClockCard, {
+  name: "Tessera clock",
+  description: "A digital clock with a seconds ring, the date and the weekday.",
 });
 registerCard("tessera-chips-card", TesseraChipsCard, {
   name: "Tessera chips",
