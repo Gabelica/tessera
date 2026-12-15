@@ -4,6 +4,7 @@ import { TesseraButtonCard } from "./cards/button-card";
 import { TesseraClimateCard } from "./cards/climate-card";
 import { TesseraChipsCard } from "./cards/chips-card";
 import { TesseraMediaCard } from "./cards/media-card";
+import { TesseraGraphCard } from "./cards/graph-card";
 import { TesseraHeadingCard } from "./cards/heading-card";
 import { TesseraNumberListCard } from "./cards/number-list-card";
 import { TesseraSegmentedCard } from "./cards/segmented-card";
@@ -26,6 +27,10 @@ registerCard("tessera-climate-card", TesseraClimateCard, {
 registerCard("tessera-chips-card", TesseraChipsCard, {
   name: "Tessera chips",
   description: "A row of chips: entity states, texts and icon buttons with a count.",
+});
+registerCard("tessera-graph-card", TesseraGraphCard, {
+  name: "Tessera graph",
+  description: "History of one or more entities as a line or bar chart, with a big current value, status, bands and grid lines.",
 });
 registerCard("tessera-heading-card", TesseraHeadingCard, {
   name: "Tessera heading",

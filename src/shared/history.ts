@@ -13,23 +13,52 @@ export interface MinMax {
   max: number;
 }
 
-/** History rows as `history/history_during_period` sends them with `minimal_response`. */
-type HistoryRows = Record<string, { s: string; lu: number }[]>;
+/** History rows as `history/history_during_period` sends them (compressed states). */
+type HistoryRows = Record<string, { s: string; a?: Record<string, unknown>; lu: number }[]>;
 
 /** Statistics rows as `recorder/statistics_during_period` sends them. */
 type StatisticRows = Record<string, { start: number; min?: number | null; max?: number | null }[]>;
 
-/** The numeric states of an entity over the last `hours`, oldest first. Non-numeric states are left out. */
-export async function fetchHistory(hass: HomeAssistant, entityId: string, hours: number): Promise<Point[]> {
+/**
+ * The numeric states of an entity over the last `hours`, oldest first. Non-numeric states are left out unless
+ * `toNumber` maps them (for `state_map`); with `attribute`, that attribute is read instead of the state.
+ */
+export async function fetchHistory(
+  hass: HomeAssistant,
+  entityId: string,
+  hours: number,
+  options: { attribute?: string; toNumber?: (state: string) => number } = {},
+): Promise<Point[]> {
+  const { attribute, toNumber = Number } = options;
   const rows = await hass.callWS<HistoryRows>({
     type: "history/history_during_period",
     start_time: new Date(Date.now() - hours * 3_600_000).toISOString(),
     entity_ids: [entityId],
-    minimal_response: true,
-    no_attributes: true,
+    minimal_response: !attribute,
+    no_attributes: !attribute,
     significant_changes_only: false,
   });
-  return (rows?.[entityId] ?? []).map((r) => ({ t: r.lu * 1000, v: Number(r.s) })).filter(isValid);
+  return (rows?.[entityId] ?? [])
+    .map((r) => ({ t: r.lu * 1000, v: attribute ? Number(r.a?.[attribute]) : toNumber(r.s) }))
+    .filter(isValid);
+}
+
+/** One long-term statistics value per period (`mean`, `min`, `max` or `sum`) over the last `hours`. */
+export async function fetchStatistics(
+  hass: HomeAssistant,
+  entityId: string,
+  hours: number,
+  period: "5minute" | "hour" | "day" | "week" | "month",
+  type: "mean" | "min" | "max" | "sum",
+): Promise<Point[]> {
+  const rows = await hass.callWS<Record<string, ({ start: number } & Record<string, number | null | undefined>)[]>>({
+    type: "recorder/statistics_during_period",
+    start_time: new Date(Date.now() - hours * 3_600_000).toISOString(),
+    statistic_ids: [entityId],
+    period,
+    types: [type],
+  });
+  return (rows?.[entityId] ?? []).map((r) => ({ t: r.start, v: Number(r[type]) })).filter(isValid);
 }
 
 /** Whether a point has a numeric value and time. */

@@ -18,6 +18,8 @@ Vitest unit and render tests, with a fake `hass` and stand-ins for HA elements.
 - **`test/colors.test.ts`**: Tests for state colours, colour helpers.
   - `describe("state colours")`: follows HA's lookup chain for an active entity; puts the device class first when there is one; uses a light's own colour when it is on; uses HA's unavailable colour; knows active states per domain
   - `describe("colour helpers")`: maps names and builds color-mix
+- **`test/graph.test.ts`**: Tests for graph card.
+  - `describe("graph card")`: draws the Dom glucose chart: value, status, band, grid lines, last point, axis labels; asks HA for history once with the window, and for statistics when set; draws several series with a legend, and bars; maps binary states through state_map; resolves fixed and soft bounds; matches status entries in order; buckets and aggregates points; offers every option in the visual editor
 - **`test/heading.test.ts`**: Tests for heading card.
   - `describe("heading card")`: shows title, subtitle, meta and button chips; draws the separator line where asked; accepts the separator's name as the title
 - **`test/helpers/hass.ts`**: A fake `hass` and websocket connection for tests.

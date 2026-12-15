@@ -32,7 +32,12 @@ Code every card uses: base element, styles, colours, templates, actions, chips, 
     - `hasDoubleTap`: Whether a set has a double tap action (the gesture handler waits for a second tap only then).
 - **`src/shared/chart.ts`**: Chart drawing shared by the sensor card's sparkline and the graph card: bucketing and SVG line paths.
   - `bucket`: Averages points into `count` equal time buckets between `start` and `end`.
+  - type `AggregateFunc`: How values in one bucket are combined.
+  - `aggregate`: Combines a bucket's values; undefined for an empty bucket.
+  - `bucketEdges`: Bucket edges from `start` to `end`: `interval` splits the time into `hours × pointsPerHour` equal buckets, `hour` and `date` use whole local hours or days.
+  - `bucketBy`: Points combined per bucket (edges from `bucketEdges`).
   - `linePath`: The SVG path of a line through evenly spaced values, smoothed with curves through the midpoints.
+  - `pathThrough`: A path through x,y points: straight segments, or curves through the midpoints when `smooth`.
   - `areaPath`: A line path closed down to the bottom edge, for a filled area under the line.
   - `thresholdColor`: A colour from `color_thresholds` (each colour applies from its value upward); below the lowest, the lowest colour.
 - **`src/shared/chip-editor.ts`**: Editor schema for chips, as a list (chips card, heading buttons) or one flat form (badge).
@@ -90,6 +95,7 @@ Code every card uses: base element, styles, colours, templates, actions, chips, 
   - interface `Point`: One numeric value at a time (ms since epoch).
   - interface `MinMax`: The lowest and highest value in a period.
   - `fetchHistory`: The numeric states of an entity over the last `hours`, oldest first.
+  - `fetchStatistics`: One long-term statistics value per period (`mean`, `min`, `max` or `sum`) over the last `hours`.
   - `startOfToday`: Midnight today in the browser's time zone.
   - `fetchTodayMinMax`: Today's minimum and maximum from HA's 5-minute statistics, or undefined when the entity has none (no `state_class`).
   - `valueAt`: The value at a time: the last point at or before it, else the oldest point.

@@ -48,6 +48,30 @@ The cards and the badge, one file each: config, style parts, editor form, render
     - `renderModes`: The HVAC modes as buttons with names, as icons, or as a dropdown.
     - `renderExtras`: Fan, swing and preset controls, each as a dropdown or a row of buttons.
     - `renderSensors`: The room tiles, drawn by the sensor card in a two-column grid.
+- **`src/cards/graph-card.ts`**: The graph card `tessera-graph-card`: history of one or more entities as a line or bar chart, with header, bands and grid lines.
+  - interface `GraphEntityConfig`: One series.
+  - interface `BandConfig`: A shaded range, for example a target range.
+  - interface `GridLinesConfig`: Extra lines every `interval` between two limits.
+  - interface `StatusConfig`: A header status tag: the first entry whose test matches the current value is shown.
+  - interface `GraphCardConfig`: Config of `tessera-graph-card`.
+  - `GRAPH_PARTS`: Style parts of the graph card.
+  - `resolveBounds`: Resolves a bound: a number is fixed, `~n` is soft (the data may go past it), missing follows the data.
+  - `matchStatus`: The status entry that matches a value (and the entity, for `state` and `conditions`).
+  - class `TesseraGraphCard`: The history of one or more entities as a line or bar chart: mini-graph-card's options (bounds, aggregation, fill, points, colour thresholds, two y axes, legend, extrema) plus shaded bands, dotted grid lines, a dot on the last value, start and end labels and colouring the whole line by the current state.
+    - `entityConfigs`: The series configs, strings turned into objects.
+    - `load`: Fetches every series once per config and again every `update_interval` seconds.
+    - `current`: The current number of a series (state, attribute or mapped state).
+    - `series`: Every series bucketed over the time window, with its colour and axis.
+    - `format`: A number formatted like the header value.
+    - `label`: A chart label: as few decimals as the number needs ("10", "3.9").
+    - `limit`: The value of a grid line limit: a number, `lower_bound`/`upper_bound`, or a band edge `band:name`.
+    - `lineColor`: The line colour of one series: by current value (`state`), a gradient by value, or its own colour.
+    - `valueGradient`: The gradient stops of `color_mode: value`, top (max) to bottom (min).
+    - `renderChart`: The chart SVG.
+    - `onHover`: Picks the bucket under the pointer for the tooltip.
+    - `formatTime`: A bucket's time span in the user's language.
+    - `seriesName`: A series' display name.
+    - `unitOf`: A series' unit.
 - **`src/cards/heading-card.ts`**: The heading card `tessera-heading-card`: section header with buttons, or a separator line.
   - type `LinePosition`: Where the separator line is drawn, relative to the title.
   - interface `HeadingCardConfig`: Config of `tessera-heading-card`.
@@ -112,6 +136,7 @@ The cards and the badge, one file each: config, style parts, editor form, render
 | `tessera-button-card` | card | `TesseraButtonCard` | Tessera button |
 | `tessera-climate-card` | card | `TesseraClimateCard` | Tessera climate |
 | `tessera-chips-card` | card | `TesseraChipsCard` | Tessera chips |
+| `tessera-graph-card` | card | `TesseraGraphCard` | Tessera graph |
 | `tessera-heading-card` | card | `TesseraHeadingCard` | Tessera heading |
 | `tessera-media-card` | card | `TesseraMediaCard` | Tessera media |
 | `tessera-number-list-card` | card | `TesseraNumberListCard` | Tessera number list |
@@ -174,6 +199,22 @@ Names accepted under `style:`; each property is also a theme variable `--tessera
 | `mode` | `.mode` | background_color, border_width, border_color, border_radius, color, font_size, font_weight |
 | `mode_active` | `.mode.active` | background_color, border_color, color |
 | `dropdown` | `.dropdown` | background_color, color, border_radius, font_size |
+
+### `GRAPH_PARTS` (`src/cards/graph-card.ts`)
+
+| Part | Selector | Properties |
+|---|---|---|
+| `card` | `ha-card` | background_color, blur, border_radius, border_width, border_color, box_shadow |
+| `icon` | `.header .icon` | color, icon_size |
+| `name` | `.header .name` | color, font_size, font_weight |
+| `meta` | `.header .meta` | color, font_size |
+| `value` | `.value` | color, font_size, font_weight |
+| `unit` | `.unit` | color, font_size |
+| `status` | `.status` | background_color, background_opacity, color, font_size, font_weight, border_radius |
+| `extrema` | `.extrema` | color, font_size |
+| `chart` | `.chart` | color, font_size, font_weight |
+| `legend` | `.legend` | color, font_size |
+| `tooltip` | `.tooltip` | background_color, color, border_radius, box_shadow, font_size |
 
 ### `HEADING_PARTS` (`src/cards/heading-card.ts`)
 
