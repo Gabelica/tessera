@@ -103,7 +103,8 @@ export interface GraphCardConfig extends BaseCardConfig {
   status?: StatusConfig[];
 }
 
-const PALETTE = ["var(--primary-color)", "var(--info-color)", "var(--warning-color)", "var(--success-color)", "var(--error-color)", "var(--accent-color)"];
+// Primary first; HA's default info colour is nearly its primary blue, so the warning colour comes second.
+const PALETTE = ["var(--primary-color)", "var(--warning-color)", "var(--info-color)", "var(--success-color)", "var(--error-color)", "var(--accent-color)"];
 const STRINGS = { x_start: "{hours} h ago", x_end: "Now", min: "Min", max: "Max", average: "Average" };
 const PAD_X = 8;
 const PAD_TOP = 10;

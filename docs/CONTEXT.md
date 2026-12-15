@@ -25,7 +25,7 @@ code by `npm run map`. Installing and releasing is in `README.md`.
 | `themes/tessera.yaml` | The one Tessera theme, `modes: light` and `dark` |
 | `scripts/` | Theme check, context map generator, HA variable list (`ha-variables.txt`) |
 | `test/` | Vitest unit and render tests (happy-dom, fake `hass`, stand-ins for HA elements) |
-| `dev/` | Preview page with a mocked `hass`; also built into the public demo page (not built yet) |
+| `dev/` | The demo page: every card on a fake `hass` (`demo-hass.ts`), HA's default variables (`ha-defaults.css`), built by `npm run demo` into `dev/site/` and published to GitHub Pages after each release |
 | `dist/tessera.js` | The single bundle HACS installs |
 
 - **Catalogue:** button (optional `progress:`), climate, media (presets `big` and `small`), sensor, number list,
@@ -77,12 +77,14 @@ code by `npm run map`. Installing and releasing is in `README.md`.
   `getGridOptions()`; register it in `src/tessera.ts`; render tests in `test/` (`mount()` from
   `test/helpers/render.ts`), including one that every option is in the editor schema.
 - **HA update**: refresh `scripts/ha-variables.txt` with `node scripts/extract-ha-variables.mjs <frontend checkout>
-  <release>` from the matching `home-assistant/frontend` tag, and raise `hacs.json` `homeassistant`.
+  <release>` from the matching `home-assistant/frontend` tag, refresh `dev/ha-defaults.css` the same way with
+  `node scripts/extract-ha-defaults.mjs <frontend checkout> <release>`, and raise `hacs.json` `homeassistant`.
 - **Design**: cards that exist today on the maintainer's Dom or Home dashboards are matched to screenshots of
   those; new cards (badges, chips, heading card, alert bar, segmented selector, sensor extras, graph additions)
   get a mockup approved before code.
 - **Try it**: in HA on the `testing-components` dashboard, in new views made for Tessera, never on a live
-  dashboard. Locally in the `dev/` preview page.
+  dashboard. Locally on the demo page: `npm run demo`, then `python3 -m http.server -d dev/site 8000`. A new card
+  or option gets an example in `dev/demo-cards.ts`, and a new entity domain a few services in `dev/demo-hass.ts`.
 - **Text**: the library's own strings are English; every one can be overridden through the card's `strings:`.
   States, dates and numbers come from HA formatting in the user's language.
 - **Motion**: short transitions on HA's `--ha-animation-duration-*`, none under `prefers-reduced-motion`.
@@ -128,6 +130,8 @@ code by `npm run map`. Installing and releasing is in `README.md`.
   `<dialog>` under a `display: none` ancestor does not render, even in the top layer. The popup therefore shows
   itself (`card-visibility-changed` true) while open and hides again when closed. The dialog stays in the card's
   shadow root so the view's theme applies and child cards' `hass-action` events reach HA.
+- **Demo page on GitHub Pages**: the `Demo page` workflow deploys only when the repository's Pages source is set
+  to "GitHub Actions"; otherwise its deploy job fails (the release itself is not affected).
 - **rgb variables**: HA derives `--rgb-<name>` only for theme values written as hex. Values written as `rgba()`
   need their `rgb-` triplet set by hand, as a bare `"r, g, b"`.
 

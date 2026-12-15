@@ -61,9 +61,19 @@ The bundle's entry: registers every element and logs the version.
 
 Build-time checks and generators.
 
+- `scripts/build-demo.mjs`: Prepares the demo page build: icon and theme modules for dev/, and the static files in dev/site/.
 - `scripts/check-theme.mjs`: Checks themes/tessera.yaml against the code and against the HA frontend release Tessera targets.
 - `scripts/context-map.mjs`: Generates docs/CONTEXT-MAP.md (index) and docs/context-map/<area>.md (detail) from the code's doc comments.
+- `scripts/extract-ha-defaults.mjs`: Writes dev/ha-defaults.css: Home Assistant's default theme variables (light and dark) for the demo page.
 - `scripts/extract-ha-variables.mjs`: Writes scripts/ha-variables.txt: every CSS variable name in an HA frontend checkout's src/.
+
+## demo → `docs/context-map/demo.md`
+
+The demo page: every card on a fake Home Assistant, built with `npm run demo` into `dev/site/`.
+
+- `dev/demo-cards.ts`: The demo page's sections: every Tessera card and feature with example configs, written as YAML.
+- `dev/demo-hass.ts`: A fake Home Assistant for the demo page: entities that react to services, history, statistics and templates.
+- `dev/demo.ts`: The demo page: every Tessera card on a fake Home Assistant, with the theme, light and dark mode and YAML editing.
 
 ## tests → `docs/context-map/tests.md`
 

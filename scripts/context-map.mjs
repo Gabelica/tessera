@@ -15,10 +15,11 @@ const AREAS = [
   { prefix: "src/shared/", name: "shared", doc: "Code every card uses: base element, styles, colours, templates, actions, chips, editor helpers." },
   { prefix: "src/", name: "entry", doc: "The bundle's entry: registers every element and logs the version." },
   { prefix: "scripts/", name: "scripts", doc: "Build-time checks and generators." },
+  { prefix: "dev/", name: "demo", doc: "The demo page: every card on a fake Home Assistant, built with `npm run demo` into `dev/site/`." },
   { prefix: "test/", name: "tests", doc: "Vitest unit and render tests, with a fake `hass` and stand-ins for HA elements." },
 ];
 
-const SOURCE_DIRS = ["src", "scripts", "test"];
+const SOURCE_DIRS = ["src", "scripts", "dev", "test"];
 const EXTENSIONS = [".ts", ".mjs"];
 
 const files = SOURCE_DIRS.flatMap((d) => walk(join(ROOT, d))).map((p) => relative(ROOT, p)).sort();
@@ -102,8 +103,8 @@ function walk(dir) {
   if (!existsSync(dir)) return [];
   return readdirSync(dir).flatMap((name) => {
     const path = join(dir, name);
-    if (statSync(path).isDirectory()) return walk(path);
-    return EXTENSIONS.some((e) => name.endsWith(e)) ? [path] : [];
+    if (statSync(path).isDirectory()) return name === "site" ? [] : walk(path);
+    return EXTENSIONS.some((e) => name.endsWith(e)) && !name.includes(".generated.") ? [path] : [];
   });
 }
 

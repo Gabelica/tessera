@@ -8,16 +8,18 @@
   "scripts": {
     "build": "rollup -c rollup.config.js",
     "watch": "rollup -c rollup.config.js --watch",
-    "typecheck": "tsc --noEmit",
-    "lint": "eslint src test scripts",
+    "typecheck": "node scripts/build-demo.mjs && tsc --noEmit",
+    "lint": "eslint src test scripts dev",
     "test": "vitest run",
     "check:theme": "node scripts/check-theme.mjs",
     "check": "npm run typecheck && npm run lint && npm run test && npm run check:theme && npm run check:map && npm run build",
     "map": "node scripts/context-map.mjs",
-    "check:map": "node scripts/context-map.mjs --check"
+    "check:map": "node scripts/context-map.mjs --check",
+    "demo": "node scripts/build-demo.mjs && rollup -c rollup.demo.config.js"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@mdi/js": "^7.4.47",
     "@rollup/plugin-node-resolve": "^16.1.0",
     "@rollup/plugin-replace": "^6.1.0",
     "@rollup/plugin-terser": "^1.1.0",

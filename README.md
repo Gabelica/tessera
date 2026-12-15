@@ -47,7 +47,13 @@ in `styles` (Home Assistant templates allowed).
 npm install
 npm run check   # type check, lint, tests, theme check, context map check, build
 npm run build   # dist/tessera.js
+npm run demo    # the demo page in dev/site/
+python3 -m http.server -d dev/site 8000   # then open http://localhost:8000
 ```
+
+The demo page shows every card on a simulated Home Assistant: the cards react to taps, an entity editor
+changes states, each card's YAML can be edited and copied, and the theme switches between Tessera and Home
+Assistant's default, in light and dark mode (`?theme=default&mode=dark` in the URL).
 
 ## Theme
 
