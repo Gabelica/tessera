@@ -66,7 +66,7 @@ releasing is in `README.md`.
 
 - **Before committing**: nothing to run yet. The test, lint and map commands are added here with the toolchain.
 - **Design**: cards that exist today on the maintainer's Dom or Home dashboards are matched to screenshots of
-  those; new cards (badges, chips, heading badge, alert bar, segmented selector, sensor extras, graph additions)
+  those; new cards (badges, chips, heading card, alert bar, segmented selector, sensor extras, graph additions)
   get a mockup approved before code.
 - **Try it**: in HA on the `testing-components` dashboard, in new views made for Tessera, never on a live
   dashboard. Locally in the `dev/` preview page.
