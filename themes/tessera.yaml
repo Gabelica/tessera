@@ -1,6 +1,6 @@
 # Tessera theme for Home Assistant.
-# Copy this file to /config/themes/ (with `frontend: themes: !include_dir_merge_named themes`
-# in configuration.yaml), then reload themes and pick "Tessera" in your profile.
+# Copy this file to /config/themes/ (the folder configuration.yaml loads themes from with `frontend: themes:`),
+# then reload themes and pick "Tessera" in your profile.
 #
 # Built on Home Assistant's own variables, so Home Assistant's cards and most HACS cards follow it too.
 # Only two variables are Tessera's own: tessera-tint-strength and tessera-glow.
