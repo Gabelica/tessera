@@ -124,6 +124,10 @@ code by `npm run map`. Installing and releasing is in `README.md`.
 - **HA's late formatters**: HA first passes `hass` with formatters that know no units or translations, then
   replaces `formatEntityState` once the entity registry and translations load. `TesseraElement.shouldUpdate`
   re-renders when those functions change; a card that caches formatted text must do the same.
+- **Popup and hidden cards**: HA's `hui-card` hides a hidden card's wrapper with `display: none`, and a modal
+  `<dialog>` under a `display: none` ancestor does not render, even in the top layer. The popup therefore shows
+  itself (`card-visibility-changed` true) while open and hides again when closed. The dialog stays in the card's
+  shadow root so the view's theme applies and child cards' `hass-action` events reach HA.
 - **rgb variables**: HA derives `--rgb-<name>` only for theme values written as hex. Values written as `rgba()`
   need their `rgb-` triplet set by hand, as a bare `"r, g, b"`.
 

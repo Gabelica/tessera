@@ -18,6 +18,7 @@ The cards and the badge, one file each: config, style parts, editor form, render
 - `src/cards/heading-card.ts`: The heading card `tessera-heading-card`: section header with buttons, or a separator line.
 - `src/cards/media-card.ts`: The media card `tessera-media-card`: any media player, as the big Dom player or a one-row small player.
 - `src/cards/number-list-card.ts`: The number list card `tessera-number-list-card`: rows of sliders for any value entity, with an optional selector on top.
+- `src/cards/popup-card.ts`: The popup card `tessera-popup-card`: any cards in a sheet that opens on a URL hash or on HA conditions.
 - `src/cards/segmented-card.ts`: The segmented card `tessera-segmented-card`: one segmented selector (title and labelled choices) as a card.
 - `src/cards/sensor-card.ts`: The sensor card `tessera-sensor-card`: a room tile with a big value, secondary values and optional extras.
 
@@ -77,6 +78,7 @@ Vitest unit and render tests, with a fake `hass` and stand-ins for HA elements.
 - `test/helpers/render.ts`: Mounting cards in tests and waiting for nested renders.
 - `test/helpers/stubs.ts`: Plain stand-ins for HA's own elements, which do not exist outside HA.
 - `test/media.test.ts`: Tests for media card.
+- `test/popup.test.ts`: Tests for popup card.
 - `test/progress.test.ts`: Tests for progress, slider values.
 - `test/segmented.test.ts`: Tests for segmented selector, number list.
 - `test/sensor.test.ts`: Tests for sensor card, chart and history helpers.

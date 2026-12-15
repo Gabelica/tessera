@@ -115,6 +115,36 @@ The cards and the badge, one file each: config, style parts, editor form, render
     - `stepRow`: One − or + tap: moves the value a step and sends it after 700 ms without another tap.
     - `format`: A value with as many decimals as the step needs, and the unit.
     - `renderRow`: One row: label, slider (with − and + when asked) and value.
+- **`src/cards/popup-card.ts`**: The popup card `tessera-popup-card`: any cards in a sheet that opens on a URL hash or on HA conditions.
+  - interface `PopupCardConfig`: Config of `tessera-popup-card`.
+  - `POPUP_PARTS`: Style parts of the popup card.
+  - `autoOpenMet`: Whether the auto-open conditions hold: all of them, or any with `auto_open_mode: any`.
+  - `normalizeHash`: The hash with its `#`, or undefined.
+  - class `TesseraPopupCard`: A sheet over the dashboard that holds any cards.
+    - `popupSchema`: The popup's own options; `cards:` is edited by HA's stack editor in `tessera-popup-card-editor`.
+    - `getConfigForm`: The form HA would show without the custom editor; the custom editor uses the same schema.
+    - `getConfigElement`: The editor: the popup's options, then HA's own stack editor for `cards:`.
+    - `buildCards`: Creates the child cards for the config; a newer config wins over a slower earlier build.
+    - `applyBackdropVars`: The backdrop options as variables `dialog::backdrop` reads.
+    - `applyHidden`: Takes no space on the dashboard while closed; HA's wrapper hides with it.
+    - `checkHash`: Opens or closes the popup to match the URL hash.
+    - `checkAutoOpen`: Opens the popup while its conditions hold, unless the user closed it (see `reopen_after_dismiss`).
+    - `openWithHash`: Opens the popup and puts its hash in the URL, so Back closes it.
+    - `show`: Shows the sheet.
+    - `close`: Closes the sheet.
+    - `onCancel`: Escape: closes through `close()` so the hash and dismissal are handled.
+    - `onDialogClick`: A tap on the backdrop (outside the sheet) closes, unless `close_on_backdrop: false`.
+    - `onAction`: A child card ran an action: close afterwards with `close_after_action`.
+    - `onDragStart`: Starts a swipe on the handle or header of a bottom sheet.
+    - `onDragMove`: Moves the sheet down with the finger.
+    - `onDragEnd`: Ends a swipe: past 80 px closes, otherwise the sheet springs back.
+    - `placement`: Where the sheet goes: `auto` is a bottom sheet on narrow screens.
+  - class `TesseraPopupCardEditor`: The popup's visual editor: its own options in HA's `ha-form`, then HA's stack card editor (card picker, a tab per card, each card's own editor) for `cards:`.
+    - `setConfig`: Called by HA with the card's config.
+    - `loadStackEditor`: Gets HA's stack editor through the vertical stack card, loading that card first if needed.
+    - `cardsChanged`: The stack editor changed `cards:`.
+    - `formChanged`: The form changed the popup's own options.
+    - `emit`: Sends the new config to HA.
 - **`src/cards/segmented-card.ts`**: The segmented card `tessera-segmented-card`: one segmented selector (title and labelled choices) as a card.
   - type `SegmentedCardConfig`: Config of `tessera-segmented-card`: the selector's options plus the common card options.
   - `SEGMENTED_CARD_PARTS`: Style parts of the segmented card.
@@ -143,6 +173,8 @@ The cards and the badge, one file each: config, style parts, editor form, render
 | `tessera-segmented` | helper | `TesseraSegmented` |  |
 | `tessera-button-card` | card | `TesseraButtonCard` | Tessera button |
 | `tessera-climate-card` | card | `TesseraClimateCard` | Tessera climate |
+| `tessera-popup-card-editor` | helper | `TesseraPopupCardEditor` |  |
+| `tessera-popup-card` | card | `TesseraPopupCard` | Tessera popup |
 | `tessera-clock-card` | card | `TesseraClockCard` | Tessera clock |
 | `tessera-chips-card` | card | `TesseraChipsCard` | Tessera chips |
 | `tessera-graph-card` | card | `TesseraGraphCard` | Tessera graph |
@@ -291,6 +323,22 @@ Names accepted under `style:`; each property is also a theme variable `--tessera
 | `segment` | `.option` | color, font_size, font_weight, border_radius, icon_size |
 | `segment_active` | `.option.active` | background_color, color |
 | `segment_title` | `.title` | color, font_size, font_weight |
+
+### `POPUP_PARTS` (`src/cards/popup-card.ts`)
+
+| Part | Selector | Properties |
+|---|---|---|
+| `card` | `.sheet` | background_color, blur, border_radius, box_shadow, color |
+| `header` | `.header` | color |
+| `title` | `.title` | font_size, font_weight |
+| `header_icon` | `.header > ha-icon` | color, icon_size |
+| `handle` | `.handle` | background_color |
+| `close` | `.close` | color |
+| `chip` | `.chip` | background_color, blur, border_radius, border_width, border_color, box_shadow, color |
+| `chip_active` | `.chip.active` | background_color, background_opacity, border_color |
+| `icon` | `.icon` | color, icon_size |
+| `text` | `.text` | font_size, font_weight |
+| `count` | `.count` | background_color, color, font_size |
 
 ### `SEGMENTED_CARD_PARTS` (`src/cards/segmented-card.ts`)
 
