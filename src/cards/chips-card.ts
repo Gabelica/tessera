@@ -80,7 +80,8 @@ export class TesseraChipsCard extends TesseraElement<ChipsCardConfig> {
   }
 
   getGridOptions() {
-    return { columns: 12, rows: 1, min_rows: 1 };
+    // "auto" so the card grows when its chips wrap onto more lines.
+    return { columns: 12, rows: "auto" };
   }
 
   protected override render() {

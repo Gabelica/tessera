@@ -7,9 +7,10 @@ Vitest unit and render tests, with a fake `hass` and stand-ins for HA elements.
 - **`test/actions.test.ts`**: Tests for gestures, running actions.
   - `describe("gestures")`: taps at once when there is no double tap action; reports hold after the hold time and no tap on release; waits for a second tap only when a double tap action exists; cancels when the pointer moves away (a scroll, a drag); keeps an isolated icon's events from reaching the card
   - `describe("running actions")`: hands the action to HA with hass-action; does nothing for none; calls a perform-action with a message itself and shows the message after; skips the message when HA asks for confirmation
-- **`test/chips.test.ts`**: Tests for chips card, badge.
+- **`test/chips.test.ts`**: Tests for chips card, badge, chips card grid size.
   - `describe("chips card")`: renders an entity chip with its state and the HA state colour; draws a button chip as a square with a count dot that hides at 0; takes the colour of the first matching colour condition and marks the chip active; hides chips whose visibility conditions fail; sends the chip's tap action to HA; applies the card's style: as host variables; offers every option in the visual editor
   - `describe("badge")`: renders one chip, with chip_type picking the type
+  - `describe("chips card grid size")`: grows with its content, so wrapped chips never overlap the next card
 - **`test/colors.test.ts`**: Tests for state colours, colour helpers.
   - `describe("state colours")`: follows HA's lookup chain for an active entity; puts the device class first when there is one; uses a light's own colour when it is on; uses HA's unavailable colour; knows active states per domain
   - `describe("colour helpers")`: maps names and builds color-mix

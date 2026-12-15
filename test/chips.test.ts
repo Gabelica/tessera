@@ -94,3 +94,9 @@ describe("badge", () => {
     expect(JSON.stringify(TesseraBadge.getConfigForm().schema)).toContain('"chip_type"');
   });
 });
+
+describe("chips card grid size", () => {
+  it("grows with its content, so wrapped chips never overlap the next card", () => {
+    expect(new TesseraChipsCard().getGridOptions().rows).toBe("auto");
+  });
+});

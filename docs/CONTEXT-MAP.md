@@ -52,7 +52,7 @@ Build-time checks and generators.
 Vitest unit and render tests, with a fake `hass` and stand-ins for HA elements.
 
 - `test/actions.test.ts`: Tests for gestures, running actions.
-- `test/chips.test.ts`: Tests for chips card, badge.
+- `test/chips.test.ts`: Tests for chips card, badge, chips card grid size.
 - `test/colors.test.ts`: Tests for state colours, colour helpers.
 - `test/heading.test.ts`: Tests for heading card.
 - `test/helpers/hass.ts`: A fake `hass` and websocket connection for tests.
